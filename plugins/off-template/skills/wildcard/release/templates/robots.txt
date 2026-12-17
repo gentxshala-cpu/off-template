@@ -1,0 +1,6 @@
+# Allow everything. Don't list private paths here: this file is public.
+# Replace https://example.com with the final domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,12 @@
+{
+  "name": "off-template",
+  "description": "Design skills for Claude that work from visual mood boards so results don't look AI-generated.",
+  "owner": { "name": "gentxshala-cpu" },
+  "plugins": [
+    {
+      "name": "off-template",
+      "source": "./plugins/off-template",
+      "description": "Wildcard (websites) and Contact Sheet (social posts, ads, posters): anti-AI-slop design skills with reference images."
+    }
+  ]
+}

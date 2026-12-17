@@ -1,0 +1,271 @@
+{
+  "schema": "portable-skill/1",
+  "name": "contact-sheet",
+  "version": "1.0.0",
+  "description": "Use for ANY static graphic that includes photography, such as an Instagram or Facebook post (1:1, 4:5), story (9:16), carousel, Meta ad, poster, flyer or web banner, even when no style is named, so the result looks art-directed by a human and not AI-generic. Especially when the user names a look (documentary, editorial, luxury, bold promo, retail, flash, zine, clinical, clean, swiss, poster, y2k, chrome, collage, cut-out, handmade, local, dark, premium), asks for \"post designs for a client\", \"ad creatives\", \"a campaign look\", \"something different\" or \"surprise me\", or gives product, food, people or place photos to design with. For websites and landing pages use the wildcard skill instead.",
+  "entry": "SKILL.md",
+  "previews": [
+    "preview-1.jpg",
+    "preview-2.jpg"
+  ],
+  "gallery": "gallery.html",
+  "styles": [
+    {
+      "name": "Documentary human",
+      "slug": "documentary-human",
+      "feel": "a real moment, a kind sentence, one action",
+      "good_for": "nonprofits, community fitness, clinics, schools, real estate with a story",
+      "needs": "one honest photo and a small specific story",
+      "guide": "styles/documentary-human/style.md",
+      "cover": "styles/documentary-human/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/documentary-human/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/documentary-human/refs/ref-2.jpg",
+          "width": 1080,
+          "height": 1920,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/documentary-human/refs/ref-3.jpg",
+          "width": 1080,
+          "height": 1080,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Editorial luxe",
+      "slug": "editorial-luxe",
+      "feel": "magazine still life, serif drama, lots of air",
+      "good_for": "skincare, fashion, patisserie, jewellery, boutique hotels",
+      "needs": "a genuinely good photo; very little copy",
+      "guide": "styles/editorial-luxe/style.md",
+      "cover": "styles/editorial-luxe/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/editorial-luxe/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/editorial-luxe/refs/ref-2.jpg",
+          "width": 1080,
+          "height": 1920,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/editorial-luxe/refs/ref-3.jpg",
+          "width": 2480,
+          "height": 3508,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Bold retail",
+      "slug": "bold-retail",
+      "feel": "one offer, shouted well: cut-outs on flat colour",
+      "good_for": "DTC, food deals, shops, gym offers, automotive services",
+      "needs": "a real offer; a product that cuts out cleanly",
+      "guide": "styles/bold-retail/style.md",
+      "cover": "styles/bold-retail/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/bold-retail/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1920,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Flash zine",
+      "slug": "flash-zine",
+      "feel": "direct flash, photocopier, label maker",
+      "good_for": "streetwear, late-night food, boxing, gigs, barbers, tattoo",
+      "needs": "a voice with attitude; flash photos",
+      "guide": "styles/flash-zine/style.md",
+      "cover": "styles/flash-zine/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/flash-zine/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1080,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Clinical trust",
+      "slug": "clinical-trust",
+      "feel": "calm daylight, plain words, a named human",
+      "good_for": "dental, medical, vets, physio, dermo-skincare, childcare",
+      "needs": "approved wording; ideally real staff and rooms",
+      "guide": "styles/clinical-trust/style.md",
+      "cover": "styles/clinical-trust/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/clinical-trust/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Swiss poster",
+      "slug": "swiss-poster",
+      "feel": "grid, grotesk, facts in rows, one photo rectangle",
+      "good_for": "festivals, listings, timetables, itineraries, courses",
+      "needs": "real facts; without data it is empty",
+      "guide": "styles/swiss-poster/style.md",
+      "cover": "styles/swiss-poster/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/swiss-poster/refs/ref-1.jpg",
+          "width": 2480,
+          "height": 3508,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Chrome nightlife",
+      "slug": "chrome-nightlife",
+      "feel": "liquid metal, gel light, early-2000s screen furniture",
+      "good_for": "club nights, music, drops, sneakers, make-up, gaming",
+      "needs": "a playful voice; a date or a drop",
+      "guide": "styles/chrome-nightlife/style.md",
+      "cover": "styles/chrome-nightlife/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/chrome-nightlife/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1920,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Cut-out collage",
+      "slug": "cutout-collage",
+      "feel": "scissors, paper, scale jumps",
+      "good_for": "food, travel, kids, markets, events, nonprofits",
+      "needs": "3+ objects that cut out; a playful voice",
+      "guide": "styles/cutout-collage/style.md",
+      "cover": "styles/cutout-collage/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/cutout-collage/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Handmade local",
+      "slug": "handmade-local",
+      "feel": "window light, kraft paper, somebody's handwriting",
+      "good_for": "bakeries, cafés, honey and farm, florists, guesthouses, craft",
+      "needs": "a real place and a real person behind it",
+      "guide": "styles/handmade-local/style.md",
+      "cover": "styles/handmade-local/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/handmade-local/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Dark premium",
+      "slug": "dark-premium",
+      "feel": "one light, one object, a lot of dark",
+      "good_for": "audio and tech hardware, coffee, spirits, detailing, watches",
+      "needs": "a product with a good material; almost no copy",
+      "guide": "styles/dark-premium/style.md",
+      "cover": "styles/dark-premium/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/dark-premium/refs/ref-1.jpg",
+          "width": 1080,
+          "height": 1080,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/dark-premium/refs/ref-2.jpg",
+          "width": 1080,
+          "height": 1920,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/dark-premium/refs/ref-3.jpg",
+          "width": 1080,
+          "height": 1350,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    }
+  ],
+  "load_order": [
+    "SKILL.md",
+    "styles/<chosen>/style.md",
+    "styles/<chosen>/refs/* (as images)"
+  ],
+  "files": [
+    "SKILL.md",
+    "gallery.html",
+    "manifest.json",
+    "preview-1.jpg",
+    "preview-2.jpg",
+    "styles/bold-retail/cover.jpg",
+    "styles/bold-retail/refs/ref-1.jpg",
+    "styles/bold-retail/style.md",
+    "styles/chrome-nightlife/cover.jpg",
+    "styles/chrome-nightlife/refs/ref-1.jpg",
+    "styles/chrome-nightlife/style.md",
+    "styles/clinical-trust/cover.jpg",
+    "styles/clinical-trust/refs/ref-1.jpg",
+    "styles/clinical-trust/style.md",
+    "styles/cutout-collage/cover.jpg",
+    "styles/cutout-collage/refs/ref-1.jpg",
+    "styles/cutout-collage/style.md",
+    "styles/dark-premium/cover.jpg",
+    "styles/dark-premium/refs/ref-1.jpg",
+    "styles/dark-premium/refs/ref-2.jpg",
+    "styles/dark-premium/refs/ref-3.jpg",
+    "styles/dark-premium/style.md",
+    "styles/documentary-human/cover.jpg",
+    "styles/documentary-human/refs/ref-1.jpg",
+    "styles/documentary-human/refs/ref-2.jpg",
+    "styles/documentary-human/refs/ref-3.jpg",
+    "styles/documentary-human/style.md",
+    "styles/editorial-luxe/cover.jpg",
+    "styles/editorial-luxe/refs/ref-1.jpg",
+    "styles/editorial-luxe/refs/ref-2.jpg",
+    "styles/editorial-luxe/refs/ref-3.jpg",
+    "styles/editorial-luxe/style.md",
+    "styles/flash-zine/cover.jpg",
+    "styles/flash-zine/refs/ref-1.jpg",
+    "styles/flash-zine/style.md",
+    "styles/handmade-local/cover.jpg",
+    "styles/handmade-local/refs/ref-1.jpg",
+    "styles/handmade-local/style.md",
+    "styles/swiss-poster/cover.jpg",
+    "styles/swiss-poster/refs/ref-1.jpg",
+    "styles/swiss-poster/style.md",
+    "tools/canva-image-pipeline.md",
+    "tools/check.py",
+    "tools/render.js"
+  ]
+}

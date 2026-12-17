@@ -1,0 +1,12 @@
+{
+  "name": "Alex Vale, portfolio",
+  "short_name": "Alex Vale",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#DEE5E3",
+  "theme_color": "#DEE5E3",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

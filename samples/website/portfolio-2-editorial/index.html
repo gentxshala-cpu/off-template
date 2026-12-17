@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Vale: social media, content &amp; video editing, Porto</title>
+<meta name="description" content="Portfolio of Alex Vale, social media manager, content creator, video editor and AI specialist based in Porto, Portugal, working remotely with U.S. teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Martian+Mono:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* colour: paper, ink, one accent */
+  --paper:#DEE5E3;
+  --paper-deep:#CFD8D6;
+  --ink:#10171B;
+  --ink-soft:#3C484D;
+  --accent:#1B3FD0;          /* carries paper-coloured text */
+  --accent-on-ink:#9DB0FF;   /* the same blue, lifted for the dark band */
+  /* type */
+  --display:"Rozha One","Brygada 1918",Georgia,serif;
+  --serif:"Brygada 1918",Georgia,"Times New Roman",serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,monospace;
+  /* furniture */
+  --hair:1px solid var(--ink);
+  --hair-soft:1px solid rgba(16,23,27,.28);
+  --double:4px double var(--ink);
+  --radius:0;
+  --shadow:none;
+  --pad:clamp(18px,3.4vw,48px);
+  --rail:104px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{position:relative;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.45;overflow-x:hidden}
+body::after{ /* paper grain */
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.34;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .34 0 0 0 0 .36 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease}
+a:hover,a:focus-visible{background-size:100% 1px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.5}
+.acc{color:var(--accent)}
+em{font-style:italic}
+
+/* ---------- top strip + nameplate ---------- */
+.strip{display:flex;justify-content:space-between;gap:16px;padding-block:14px 12px;border-bottom:var(--hair)}
+.strip span:nth-child(2){text-align:center}
+.strip span:last-child{text-align:right}
+.plate{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-block:6px 4px;border-bottom:var(--double)}
+.plate h1{font-family:var(--display);font-weight:400;font-size:15.2vw;line-height:.86;letter-spacing:-.012em;white-space:nowrap;margin-left:-.04em}
+@media(min-width:1440px){.plate h1{font-size:219px}}
+.plate h1 i{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.03em}
+.plate aside{padding-bottom:clamp(8px,1.8vw,26px);text-align:right;width:clamp(150px,17vw,250px)}
+.plate aside b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(17px,1.7vw,24px);line-height:1.15;text-transform:none;letter-spacing:0;margin-bottom:8px}
+nav.sections{display:flex;flex-wrap:wrap;gap:6px clamp(16px,2.6vw,38px);padding-block:12px;border-bottom:var(--hair)}
+nav.sections a[aria-current]{color:var(--accent)}
+nav.sections .clock{margin-left:auto;color:var(--ink-soft)}
+
+/* ---------- section frame with rail ---------- */
+.sec{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);border-bottom:var(--hair)}
+.rail{border-right:var(--hair);padding:22px 14px 22px 0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rail .cut{font-weight:600}
+.rail .vert{writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-start;color:var(--ink-soft)}
+.main{padding:22px 0 clamp(40px,5vw,72px) clamp(18px,2.4vw,34px);min-width:0}
+.kicker{color:var(--accent);font-weight:500}
+
+/* ---------- lead ---------- */
+.lead-head{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.1vw,108px);line-height:.92;letter-spacing:-.012em;margin:14px 0 22px;max-width:13.5em}
+.lead-head i{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.035em}
+.lead-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3vw,44px)}
+.dek{font-style:italic;font-size:clamp(20px,2vw,27px);line-height:1.25;max-width:31em}
+.byline{margin:18px 0 22px;padding-block:9px;border-block:var(--hair-soft);display:flex;flex-wrap:wrap;gap:4px 22px}
+.copy{columns:2;column-gap:30px;column-rule:var(--hair-soft)}
+.copy p{margin-bottom:.9em;hyphens:auto}
+.copy p:first-child::first-letter{font-family:var(--display);color:var(--accent);float:left;font-size:5.05em;line-height:.74;padding:.08em .07em 0 0}
+figure{margin:0}
+figcaption{margin-top:9px;color:var(--ink-soft)}
+
+/* timeline artifact */
+.tl{border:var(--hair);background:var(--paper-deep);position:relative}
+.tl-ruler{height:22px;border-bottom:var(--hair);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12.5%),repeating-linear-gradient(90deg,rgba(16,23,27,.45) 0 1px,transparent 1px 2.5%) 0 100%/100% 6px no-repeat}
+.tl-row{display:grid;grid-template-columns:86px 1fr;border-bottom:var(--hair-soft)}
+.tl-row:last-of-type{border-bottom:0}
+.tl-name{padding:10px 8px;border-right:var(--hair);display:flex;align-items:center}
+.tl-clips{display:flex;gap:3px;padding:7px 6px;min-height:52px}
+.clip{border:var(--hair);background:var(--paper);padding:5px 6px;display:flex;align-items:flex-end;min-width:0;overflow:hidden;white-space:nowrap;font-size:8.5px}
+.clip.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.clip.ink{background:var(--ink);color:var(--paper)}
+.clip.gap{border-style:dashed;background:none;border-color:rgba(16,23,27,.4)}
+.tl svg{display:block;width:100%;height:34px}
+.playhead{position:absolute;top:0;bottom:0;left:calc(86px + 46%);width:1px;background:var(--accent)}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:6px solid transparent;border-top:9px solid var(--accent)}
+
+/* ---------- contents strip ---------- */
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:var(--hair)}
+.toc a{display:block;padding:16px 18px 18px;border-right:var(--hair-soft);background:none}
+.toc a:first-child{padding-left:0}
+.toc a:last-child{border-right:0}
+.toc b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(19px,1.75vw,25px);line-height:1.12;margin-top:6px;text-transform:none;letter-spacing:0}
+.toc a:hover b{font-style:italic;color:var(--accent)}
+
+/* ---------- work ---------- */
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3vw,44px);align-items:end;margin:10px 0 30px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.4vw,82px);line-height:.92;letter-spacing:-.01em}
+.sec-head h2 i{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.035em}
+.sec-head > p{font-style:italic;font-size:clamp(18px,1.5vw,21px);line-height:1.3;padding-bottom:6px}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(18px,2.4vw,34px)}
+.job h3{font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.5vw,36px);line-height:1.04;letter-spacing:-.015em;margin:8px 0 8px}
+.job h3 i{font-weight:400}
+.job p{max-width:34em}
+.job .mono + .mono{margin-top:2px}
+.job-a{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,2.4vw,34px);padding-bottom:30px;border-bottom:var(--hair);align-items:start}
+.job-a h3{font-size:clamp(30px,3.5vw,52px)}
+.job-b{grid-column:1/8;padding:26px clamp(18px,2.4vw,34px) 30px 0;border-right:var(--hair-soft)}
+.job-c{grid-column:8/-1;padding:26px 0 30px}
+.job-d{grid-column:1/5;padding:26px clamp(18px,2.4vw,34px) 0 0;border-top:var(--hair);border-right:var(--hair-soft)}
+.job-e{grid-column:5/-1;padding:26px 0 0;border-top:var(--hair);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start}
+.job figure{margin-top:16px}
+.job-a figure,.job-e figure{margin-top:0}
+
+/* calendar artifact */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:var(--hair);border-left:var(--hair)}
+.cal > *{border-right:var(--hair);border-bottom:var(--hair);min-height:clamp(44px,5.6vw,80px);padding:5px;font-size:8px;overflow:hidden}
+.cal .d{min-height:0;background:var(--ink);color:var(--paper);text-align:center}
+.cal .f{background:var(--accent);color:var(--paper)}
+.cal .h{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(16,23,27,.3) 5px 6px)}
+
+/* cover sketches */
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cover{aspect-ratio:1;border:var(--hair);position:relative;overflow:hidden;background:var(--paper-deep)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover.two{background:var(--accent);margin-top:22px}
+.cover.three{background:var(--ink)}
+.cover span{position:absolute;left:7px;bottom:6px;font-size:8px}
+.cover.two span,.cover.three span{color:var(--paper)}
+
+/* slate */
+.slate{border:var(--hair);background:var(--ink);color:var(--paper)}
+.slate .sticks{height:26px;background:repeating-linear-gradient(115deg,var(--paper) 0 22px,var(--ink) 22px 44px);border-bottom:2px solid var(--paper)}
+.slate dl{display:grid;grid-template-columns:1fr 1fr 1fr}
+.slate div{padding:8px 10px 12px;border-right:1px solid rgba(222,229,227,.4);border-bottom:1px solid rgba(222,229,227,.4)}
+.slate div.w{grid-column:1/-1;border-right:0}
+.slate div:nth-child(4){border-right:0}
+.slate dt{font-size:8px;opacity:.75}
+.slate dd{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.1;text-transform:none;letter-spacing:0;margin-top:4px}
+.slate dd.blank{height:23px;border-bottom:1px dashed rgba(222,229,227,.55)}
+
+/* flow + wireframe */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center;border:var(--hair);padding:16px;background:var(--paper-deep)}
+.phone{border:var(--hair);aspect-ratio:9/16;padding:9px;display:flex;flex-direction:column;gap:6px;background:var(--paper);max-width:150px}
+.phone i{display:block;border:var(--hair-soft);height:9px}
+.phone i.big{flex:1;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(16,23,27,.22) 6px 7px)}
+.phone i.btn{background:var(--accent);border-color:var(--accent);width:55%}
+.phone i.s{width:70%}
+.nodes{list-style:none;display:grid;gap:0}
+.nodes li{border:var(--hair);padding:9px 10px;background:var(--paper);font-size:9px}
+.nodes li + li{margin-top:20px;position:relative}
+.nodes li + li::before{content:"";position:absolute;left:18px;top:-21px;height:20px;width:1px;background:var(--ink)}
+.nodes li + li::after{content:"";position:absolute;left:14px;top:-9px;border:4.5px solid transparent;border-top:7px solid var(--ink)}
+.note{margin-top:26px;padding-top:10px;border-top:var(--hair-soft);color:var(--ink-soft);max-width:70ch}
+
+/* ---------- dark band ---------- */
+.band{background:var(--ink);color:var(--paper);text-align:center;padding:clamp(56px,8vw,120px) var(--pad) clamp(50px,7vw,100px)}
+.band .mono{color:var(--accent-on-ink)}
+.band h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(36px,6.3vw,96px);line-height:.98;letter-spacing:-.03em;max-width:13em;margin:20px auto 34px}
+.band h2 b{font-family:var(--display);font-style:normal;font-weight:400;letter-spacing:-.01em}
+.kit{max-width:44em;margin:0 auto;font-size:clamp(19px,1.9vw,26px);line-height:1.35;padding-top:22px;border-top:1px solid rgba(222,229,227,.4)}
+.kit i{color:var(--accent-on-ink);font-style:normal;padding-inline:.18em}
+.band .foot{margin-top:26px;color:rgba(222,229,227,.72)}
+
+/* ---------- running order ---------- */
+.order{list-style:none;border-top:var(--hair)}
+.order li{display:grid;grid-template-columns:clamp(62px,7vw,104px) minmax(0,5fr) minmax(0,5fr) auto;column-gap:clamp(14px,2vw,28px);align-items:baseline;padding:18px 0 20px;border-bottom:var(--hair-soft)}
+.order li:last-child{border-bottom:0}
+.order .n{font-style:italic;font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.8;color:var(--accent);letter-spacing:-.04em}
+.order h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.012em}
+.order h3 + .mono{margin-top:7px}
+.order p:not(.mono){font-size:17px}
+.order .st{text-align:right;min-width:7em}
+.order li.off{margin-left:clamp(0px,9vw,130px);border-left:var(--hair);padding-left:clamp(12px,1.6vw,22px)}
+
+/* ---------- notices ---------- */
+.notices{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,3fr);border-top:var(--double)}
+.notices > div{padding:18px clamp(16px,2vw,28px) 0;border-right:var(--hair-soft)}
+.notices > div:first-child{padding-left:0}
+.notices > div:last-child{border-right:0;padding-right:0}
+.notices h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1;margin:6px 0 14px}
+.notices ul{list-style:none}
+.notices li{padding:10px 0;border-top:var(--hair-soft);display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.notices li b{font-weight:500;font-size:19px;line-height:1.2}
+.notices li span{flex:none;text-align:right}
+.notices .idx li{display:block;font-style:italic;font-size:19px}
+.notices .idx li::first-letter{font-style:normal}
+.notices p.small{font-size:16px;margin-top:12px;color:var(--ink-soft)}
+
+/* ---------- letters / colophon ---------- */
+.letters{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(22px,3vw,44px);align-items:end}
+.letters h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,108px);line-height:.9;letter-spacing:-.012em;margin:12px 0 20px}
+.letters h2 i{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.035em}
+.mail{font-family:var(--serif);font-style:italic;font-size:clamp(21px,3.3vw,46px);line-height:1.1;color:var(--accent);word-break:break-word;background-size:100% 1px}
+.mail:hover{background-size:0 1px;background-position:100% 100%}
+.colophon p + p{margin-top:10px}
+.colophon{color:var(--ink-soft);padding-bottom:8px}
+footer{display:flex;justify-content:space-between;gap:16px;padding-block:14px 22px}
+
+/* ---------- tablet ---------- */
+@media(max-width:980px){
+  .lead-grid,.sec-head,.letters{grid-template-columns:minmax(0,1fr)}
+  .sec-head{align-items:start;gap:12px}
+  .job-a{grid-template-columns:minmax(0,1fr)}
+  .job-b,.job-c,.job-d,.job-e{grid-column:1/-1;padding-right:0;border-right:0;border-top:var(--hair);padding-block:24px 28px}
+  .job-b{border-top:0}
+  .job-e{padding-bottom:0}
+  .notices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .notices > div:nth-child(2){border-right:0;padding-right:0}
+  .notices > div:last-child{grid-column:1/-1;padding-left:0;border-top:var(--hair);margin-top:22px}
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toc a:nth-child(2){border-right:0}
+  .toc a:nth-child(3){padding-left:0}
+  .toc a:nth-child(-n+2){border-bottom:var(--hair-soft)}
+  .order li{grid-template-columns:clamp(62px,7vw,104px) minmax(0,1fr) auto}
+  .order li > p{grid-column:2/-1;grid-row:2;margin-top:8px}
+}
+/* ---------- phone ---------- */
+@media(max-width:640px){
+  .plate aside{width:auto}
+  body{font-size:17px}
+  .strip span:nth-child(2){display:none}
+  .plate{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:12px}
+  .plate h1{font-size:17.4vw}
+  .plate aside{text-align:left;max-width:none;padding-bottom:0}
+  .plate aside b{margin-bottom:4px}
+  nav.sections .clock{margin-left:0;flex-basis:100%}
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;border-right:0;border-bottom:var(--hair-soft);padding:9px 0;align-items:center}
+  .rail .vert{writing-mode:horizontal-tb;transform:none;align-self:auto;text-align:right}
+  .main{padding-left:0;padding-top:18px}
+  .copy{columns:1}
+  .copy p{hyphens:manual}
+  .tl-row{grid-template-columns:64px 1fr}
+  .playhead{left:calc(64px + 46%)}
+  .clip{font-size:7.5px;padding:4px}
+  .job-e{grid-template-columns:minmax(0,1fr)}
+  .job-e figure{margin-top:4px}
+  .order li{grid-template-columns:54px minmax(0,1fr)}
+  .order .st{grid-column:2;text-align:left;margin-top:8px}
+  .order li > p{grid-column:2;grid-row:auto}
+  .order li.off{margin-left:22px}
+  .notices{grid-template-columns:minmax(0,1fr)}
+  .notices > div{border-right:0;padding-inline:0}
+  .notices > div + div{border-top:var(--hair);margin-top:22px}
+  .toc a{padding-inline:12px}
+  .toc a:nth-child(odd){padding-left:0}
+  footer{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="strip mono">
+    <span>Portfolio edition</span>
+    <span>Filed from Porto, Portugal, for teams in the United States</span>
+    <span id="today">Current cut</span>
+  </div>
+  <div class="plate">
+    <h1>Alex <i>Vale</i></h1>
+    <aside class="mono">
+      <b>Social, content, video and the machines that help.</b>
+      One editor, no&nbsp;masthead
+    </aside>
+  </div>
+  <nav class="sections mono" aria-label="Sections">
+    <a href="#lead" aria-current="true">The lead</a>
+    <a href="#work">Work</a>
+    <a href="#order">Running order</a>
+    <a href="#notices">Notices</a>
+    <a href="#letters">Letters</a>
+    <span class="clock" id="clock">Porto &amp; New York, six hours apart</span>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- LEAD -->
+  <section class="sec" id="lead">
+    <div class="rail mono"><span class="cut">Cut 01</span><span class="vert">Profile · the lead story</span></div>
+    <div class="main">
+      <p class="mono kicker">The lead · Social media manager, content creator &amp; video editor</p>
+      <h2 class="lead-head">Shoots it, cuts it, <i>posts it.</i> The machines carry the cables.</h2>
+      <div class="lead-grid">
+        <div>
+          <p class="dek">Alex Vale plans the campaign, makes the video and the graphics, and runs the accounts they land on, from a desk in Porto, for a team that wakes up six hours later.</p>
+          <p class="byline mono"><span>Words, pictures &amp; edit: Alex Vale</span><span>Porto, Portugal</span><span>Remote</span></p>
+          <div class="copy">
+            <p>Alex Vale works from Porto and logs on with a team in the United States. For Northbeam Media Group he plans the social campaigns, then makes what the plan calls for: the video, the graphics, the posts. The meetings happen over Zoom. The work happens between them.</p>
+            <p>He came up through the edit. At Rushcut he worked the full production cycle on music videos and promo content, from filming to post. At Kite Studio he cut video and ran the social accounts for Halde Lager, Abbey Nine Beer and Volt Drink: three product lines, each kept in its own voice.</p>
+            <p>As a freelancer he took clients from concept to final production: Spotify covers, brand visuals, marketing materials. For an innovation leader at Northline Records he worked on UX/UI prototypes, AI research and social media automation.</p>
+            <p>He holds an AI Expert certification from Digital Skills Lab and uses the tools to streamline production. He spent a year living and working in the U.S., which helps when half the room is on the other side of the Atlantic.</p>
+          </div>
+        </div>
+        <figure>
+          <div class="tl mono" role="img" aria-label="Diagram of a video editing timeline with three tracks labelled Halde, Abbey Nine and Volt">
+            <div class="tl-ruler"></div>
+            <div class="tl-row"><span class="tl-name">Halde</span><div class="tl-clips"><span class="clip" style="flex:3">Cold open</span><span class="clip on" style="flex:5">Pour</span><span class="clip gap" style="flex:1.2"></span><span class="clip" style="flex:3">Pack shot</span></div></div>
+            <div class="tl-row"><span class="tl-name">Abbey Nine</span><div class="tl-clips"><span class="clip gap" style="flex:2"></span><span class="clip" style="flex:6">Slow one</span><span class="clip ink" style="flex:2.4">Title</span><span class="clip" style="flex:1.8">End</span></div></div>
+            <div class="tl-row"><span class="tl-name">Volt</span><div class="tl-clips"><span class="clip ink" style="flex:1.4">Hit</span><span class="clip" style="flex:1.4">Hit</span><span class="clip on" style="flex:1.4">Hit</span><span class="clip" style="flex:4">Night</span><span class="clip gap" style="flex:1"></span><span class="clip" style="flex:3">Logo</span></div></div>
+            <div class="tl-row"><span class="tl-name">Sound</span><div style="padding:8px 6px"><svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path id="wave" fill="none" stroke="#10171B" stroke-width="1.4" d=""/></svg></div></div>
+            <span class="playhead" aria-hidden="true"></span>
+          </div>
+          <figcaption class="mono">Fig. 1. Three beers, three tempos, one editor. A diagram drawn in CSS; not a screenshot of a real project file.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <nav class="toc" aria-label="In this cut">
+    <a href="#work"><span class="mono acc">Cut 02</span><b>Five jobs, drawn as diagrams</b></a>
+    <a href="#order"><span class="mono acc">Cut 03</span><b>Who he has worked for, in order</b></a>
+    <a href="#notices"><span class="mono acc">Cut 04</span><b>Schooling, papers and skills</b></a>
+    <a href="#letters"><span class="mono acc">Cut 05</span><b>How to write to the editor</b></a>
+  </nav>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="rail mono"><span class="cut">Cut 02</span><span class="vert">Selected work · figures 2 to 6</span></div>
+    <div class="main">
+      <div class="sec-head">
+        <div><p class="mono kicker">Selected work</p><h2>Five jobs, <i>no screenshots.</i></h2></div>
+        <p>There are no client files on this page. Each figure is a diagram of the job, drawn in code, so you can see what kind of work it was without being shown anything that isn't his to show.</p>
+      </div>
+
+      <div class="work">
+        <article class="job job-a">
+          <div>
+            <p class="mono acc">Fig. 2 · Northbeam Media Group</p>
+            <h3>A week of posts is a week of <i>small deadlines</i></h3>
+            <p>Strategic campaigns for engagement and brand visibility, with the video and graphics made, edited and managed in-house by the same person who planned them. AI tools take the repetitive passes.</p>
+            <p class="mono" style="margin-top:14px">Role: social media manager &amp; content creator</p>
+            <p class="mono">Where: remote, with a U.S.-based team</p>
+          </div>
+          <figure>
+            <div class="cal mono" role="img" aria-label="Diagram of a content calendar: a grid of weekdays with post types pencilled in">
+              <span class="d">M</span><span class="d">T</span><span class="d">W</span><span class="d">T</span><span class="d">F</span><span class="d">S</span><span class="d">S</span>
+              <span>Reel</span><span></span><span>Post</span><span class="h"></span><span class="f">Video</span><span>Story</span><span class="h"></span>
+              <span></span><span>Still</span><span>Reel</span><span></span><span>Story</span><span class="h"></span><span class="h"></span>
+              <span class="f">Video</span><span>Story</span><span></span><span>Post</span><span>Reel</span><span></span><span class="h"></span>
+            </div>
+            <figcaption class="mono">A content calendar, as a shape. The slots are illustrative, not a real schedule.</figcaption>
+          </figure>
+        </article>
+
+        <article class="job job-b">
+          <p class="mono acc">Fig. 3 · Freelance, various clients</p>
+          <h3>Covers that have to work <i>at thumbnail size</i></h3>
+          <p>End-to-end content from concept to final production: Spotify covers, brand visuals and marketing materials.</p>
+          <figure>
+            <div class="covers mono" role="img" aria-label="Three abstract square cover sketches">
+              <div class="cover"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#10171B" stroke-width=".8"><circle cx="62" cy="44" r="10"/><circle cx="62" cy="44" r="20"/><circle cx="62" cy="44" r="30"/><circle cx="62" cy="44" r="40"/><circle cx="62" cy="44" r="50"/></g><circle cx="62" cy="44" r="4" fill="#1B3FD0"/></svg><span>Side A</span></div>
+              <div class="cover two"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="8" y="80" font-family="Brygada 1918, Georgia, serif" font-size="104" fill="#DEE5E3" style="font-family:'Brygada 1918',Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0">g</text></svg><span style="left:auto;right:7px">Side B</span></div>
+              <div class="cover three"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#DEE5E3" stroke-width="3"><path d="M-10 30 L110 6M-10 46 L110 22M-10 62 L110 38M-10 78 L110 54"/></g><rect x="58" y="58" width="26" height="26" fill="#9DB0FF"/></svg><span>Side C</span></div>
+            </div>
+            <figcaption class="mono">Three cover sketches made for this page. They are not released artwork.</figcaption>
+          </figure>
+        </article>
+
+        <article class="job job-c">
+          <p class="mono acc">Fig. 4 · Rushcut, Porto</p>
+          <h3>From the first take <i>to the last export</i></h3>
+          <p>Video production assistant and editor across the full cycle, filming through post, on music videos and promo content.</p>
+          <figure>
+            <div class="slate mono" role="img" aria-label="Drawing of a clapperboard with the roll, scene and take fields left blank">
+              <div class="sticks"></div>
+              <dl>
+                <div class="w"><dt>Production</dt><dd>Music videos &amp; promos</dd></div>
+                <div><dt>Roll</dt><dd class="blank"></dd></div>
+                <div><dt>Scene</dt><dd class="blank"></dd></div>
+                <div><dt>Take</dt><dd class="blank"></dd></div>
+              </dl>
+            </div>
+            <figcaption class="mono">Roll, scene and take left blank on purpose: no numbers have been made up for this page.</figcaption>
+          </figure>
+        </article>
+
+        <article class="job job-d">
+          <p class="mono acc">Fig. 5 · Kite Studio, Porto</p>
+          <h3>Halde, Abbey Nine <i>and Volt</i></h3>
+          <p>Edited the videos and ran the social accounts for all three, with on-brand content and a marketing strategy for each product line. The timeline at the top of this page is theirs.</p>
+          <p class="mono" style="margin-top:14px">See fig. 1 ↑</p>
+        </article>
+
+        <article class="job job-e">
+          <div>
+            <p class="mono acc">Fig. 6 · Northline Records, remote</p>
+            <h3>Prototypes, research and <i>posts that schedule themselves</i></h3>
+            <p>Executive assistant to an innovation leader working in UX/UI and AI research: building prototypes, researching AI tools and automating social media.</p>
+          </div>
+          <figure>
+            <div class="flow mono" role="img" aria-label="Wireframe of a phone screen beside a three-step flow: research, prototype, automate">
+              <div class="phone" aria-hidden="true"><i class="s"></i><i class="big"></i><i></i><i class="s"></i><i class="btn"></i></div>
+              <ol class="nodes"><li>Research</li><li>Prototype</li><li>Automate</li></ol>
+            </div>
+            <figcaption class="mono">A wireframe in general, not a Northline Records screen.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <p class="note mono">A note on the figures: every tile in this section is built from type, CSS and SVG. No logos, client assets, results or numbers appear, because none were supplied.</p>
+    </div>
+  </section>
+</div>
+
+<!-- BAND -->
+<section class="band" aria-labelledby="kit-h">
+  <p class="mono">Intermission · the kit</p>
+  <h2 id="kit-h">Concept to final export, <b>same pair of hands.</b></h2>
+  <p class="kit">Adobe Creative Suite <i>/</i> CapCut <i>/</i> Canva <i>/</i> Runway <i>/</i> Firefly <i>/</i> OpusAI <i>/</i> ChatGPT <i>/</i> Gemini <i>/</i> Notion <i>/</i> JarveePro <i>/</i> Fanzella</p>
+  <p class="mono foot">Tools in regular use. No proficiency bars; ask him to show you instead.</p>
+</section>
+
+<div class="wrap">
+  <!-- RUNNING ORDER -->
+  <section class="sec" id="order">
+    <div class="rail mono"><span class="cut">Cut 03</span><span class="vert">Experience · most recent first</span></div>
+    <div class="main">
+      <div class="sec-head">
+        <div><p class="mono kicker">Experience</p><h2>The running <i>order.</i></h2></div>
+        <p>Five roles, newest at the top. The résumé gives no dates for them, so none are printed.</p>
+      </div>
+      <ol class="order">
+        <li><span class="n">1</span>
+          <div><h3>Social Media Manager &amp; Content Creator</h3><p class="mono">Northbeam Media Group (NMG LLC)</p></div>
+          <p>Campaigns, video and graphic content across platforms; AI tools to speed production and tune performance; a U.S. team on Zoom.</p>
+          <span class="mono st acc">Current · remote</span></li>
+        <li><span class="n">2</span>
+          <div><h3>Video Editor &amp; Social Media Manager</h3><p class="mono">Kite Studio</p></div>
+          <p>Videos and social accounts for Halde Lager, Abbey Nine Beer and Volt Drink; on-brand content for diverse product lines.</p>
+          <span class="mono st">Porto</span></li>
+        <li><span class="n">3</span>
+          <div><h3>Video Production Assistant &amp; Editor</h3><p class="mono">Rushcut</p></div>
+          <p>The full production cycle, filming to post. Music videos and promo content.</p>
+          <span class="mono st">Porto</span></li>
+        <li class="off"><span class="n">4</span>
+          <div><h3>Freelance Content Creator &amp; Brand Manager</h3><p class="mono">Various clients</p></div>
+          <p>Concept to final production: Spotify covers, brand visuals, marketing materials.</p>
+          <span class="mono st">Independent</span></li>
+        <li><span class="n">5</span>
+          <div><h3>Executive Assistant to Innovation Leader</h3><p class="mono">Northline Records · UX/UI &amp; AI research</p></div>
+          <p>UX/UI prototypes, AI research and social media automation.</p>
+          <span class="mono st">Remote</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NOTICES -->
+  <section class="sec" id="notices">
+    <div class="rail mono"><span class="cut">Cut 04</span><span class="vert">Notices · small print</span></div>
+    <div class="main">
+      <p class="mono kicker" style="margin-bottom:16px">Notices</p>
+      <div class="notices">
+        <div>
+          <p class="mono">Papers</p>
+          <h3>Certified, three times</h3>
+          <ul>
+            <li><b>AI Expert Certification</b><span class="mono">Digital Skills Lab · 2024</span></li>
+            <li><b>Social Media Manager Certification</b><span class="mono">Socialworks Academy · 2021</span></li>
+            <li><b>Graphic Designer Certification</b><span class="mono">Pixel Guild · 2018</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono">Schooling</p>
+          <h3>Two countries, three schools</h3>
+          <ul>
+            <li><b>Lakeshore Institute of Design</b><span class="mono acc">Enrolled now</span></li>
+            <li><b>International School of Porto</b><span class="mono">Portugal</span></li>
+            <li><b>Riverside High School</b><span class="mono">New York</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono">Index</p>
+          <h3>What to hire him for</h3>
+          <ul class="idx">
+            <li>Social media strategy and management</li>
+            <li>Video editing and animation</li>
+            <li>AI specialist</li>
+            <li>UX/UI design</li>
+            <li>Creative problem solving</li>
+            <li>Trend awareness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTERS -->
+  <section class="sec" id="letters">
+    <div class="rail mono"><span class="cut">Cut 05</span><span class="vert">Letters · colophon</span></div>
+    <div class="main">
+      <div class="letters">
+        <div>
+          <p class="mono kicker">Letters to the editor</p>
+          <h2>Got a feed that needs <i>an editor?</i></h2>
+          <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+        <div class="colophon mono">
+          <p>Based in Porto, Portugal. Works remotely with international teams.</p>
+          <p>Colophon: set in Rozha One, Brygada 1918 and Martian Mono. All figures drawn in CSS and SVG.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>Alex Vale · portfolio edition</span>
+    <span>End of reel</span>
+  </footer>
+</div>
+</main>
+
+<script>
+(function(){
+  // waveform for the sound track (deterministic, decorative)
+  var d="",x,h,s=7;
+  for(x=2;x<400;x+=4){s=(s*73+11)%97;h=3+(s/97)*13*(0.45+0.55*Math.abs(Math.sin(x/37)));d+="M"+x+" "+(17-h).toFixed(1)+"V"+(17+h).toFixed(1);}
+  document.getElementById("wave").setAttribute("d",d);
+  // dateline and two-city clock: real, from the reader's own clock
+  try{
+    document.getElementById("today").textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    var f=function(z){return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:z}).format(new Date());};
+    var c=document.getElementById("clock");
+    var tick=function(){c.textContent="Porto "+f("Europe/Belgrade")+" · New York "+f("America/New_York");};
+    tick();setInterval(tick,30000);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

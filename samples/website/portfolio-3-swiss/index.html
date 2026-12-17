@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Vale — Social media, content, video, AI. Porto.</title>
+<meta name="description" content="Portfolio of Alex Vale: social media manager, content creator, video editor and AI specialist based in Porto, Portugal, working remotely with U.S. teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* colour */
+  --paper:#E8ECE6;
+  --ink:#0F1412;
+  --accent:#00B870;          /* carries INK text, never white; never used as text on paper */
+  --grid-line:rgba(15,20,18,.07);
+  /* type */
+  --font:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --fs-cap:.875rem;
+  --fs-body:1.125rem;
+  --fs-mid:clamp(1.5rem,2.3vw,2.125rem);
+  --fs-display:clamp(5rem,21.5vw,21rem);
+  /* structure */
+  --cols:12;
+  --gutter:24px;
+  --margin:40px;
+  --rule:2px solid var(--ink);
+  --hair:1px solid var(--ink);
+  --radius:0;
+  --shadow:none;
+  --u:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:var(--radius);box-shadow:var(--shadow)}
+html{-webkit-text-size-adjust:100%}
+body{position:relative;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.45;font-weight:400;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1}
+.cap{font-size:var(--fs-cap);font-weight:500;line-height:1.35}
+.g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);padding-inline:var(--margin)}
+
+/* the visible grid: twelve column lines behind everything */
+.gridlines{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gridlines i{border-left:1px solid var(--grid-line)}
+.gridlines i:last-child{border-right:1px solid var(--grid-line)}
+header,main,footer{position:relative;z-index:1}
+
+/* ---------- header: text blocks hung from columns ---------- */
+.top{padding-top:calc(var(--u)*4);padding-bottom:calc(var(--u)*3);border-bottom:var(--rule);margin-inline:var(--margin);padding-inline:0}
+.top>*{font-size:var(--fs-cap);font-weight:500;line-height:1.4}
+.top b{font-weight:700;display:block}
+.top a{display:block;text-decoration:none}
+.top a:hover{text-decoration:underline;text-underline-offset:3px}
+.t-id{grid-column:1/4}.t-n1{grid-column:4/7}.t-n2{grid-column:7/10}.t-clk{grid-column:10/13}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------- 00 hero ---------- */
+.hero{padding-top:calc(var(--u)*5)}
+.hero h1{grid-column:1/-1;font-size:var(--fs-display);letter-spacing:-.055em;line-height:.8;margin-left:-.05em}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-left:calc((100% + var(--gutter))/12*3 + .05em)}
+.hero .lede{grid-column:1/6;font-size:var(--fs-mid);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin-top:calc(var(--u)*9)}
+.hero .facts{grid-column:7/10;margin-top:calc(var(--u)*9);align-self:end}
+.hero .facts2{grid-column:10/13;margin-top:calc(var(--u)*9);align-self:end}
+
+/* the 24-hour scale: the page's one geometric motif */
+.day{margin:calc(var(--u)*14) var(--margin) 0;position:relative;padding:76px 0 76px}
+.day .bar{position:relative;height:40px;border-top:var(--rule);display:grid;grid-template-columns:repeat(24,1fr)}
+.day .bar i{border-left:var(--hair);height:12px;position:relative;font-style:normal}
+.day .bar i:nth-child(6n+1){height:40px}
+.day .bar i:last-child{border-right:var(--hair)}
+.day .bar i span{position:absolute;left:5px;top:16px;font-size:var(--fs-cap);font-weight:500;font-variant-numeric:tabular-nums}
+.mark{position:absolute;left:0;width:0}
+.mark::before{content:"";position:absolute;left:-1px;width:2px;background:var(--ink)}
+.mark .tag{position:absolute;left:0;white-space:nowrap;padding:8px 12px 9px;line-height:1.05}
+.mark .tag b{font-size:var(--fs-mid);font-weight:700;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.mark .tag small{font-size:var(--fs-cap);font-weight:500}
+.mark.flip .tag{left:auto;right:0}
+.m-prn{top:0}.m-prn::before{top:0;height:116px}
+.m-prn .tag{top:0;background:var(--accent);color:var(--ink)}
+.m-you{bottom:0}.m-you::before{bottom:0;height:76px}
+.m-you .tag{bottom:0;background:var(--ink);color:var(--paper)}
+.day-note{margin-top:calc(var(--u)*2)}
+.day-note p{grid-column:1/7}
+.no-js .mark{display:none}
+
+/* ---------- section scaffolding ---------- */
+section{margin-top:calc(var(--u)*22)}
+.s-head{border-top:var(--rule);margin-inline:var(--margin);padding-inline:0;padding-top:calc(var(--u)*2)}
+.s-head .no{grid-column:1/3}
+.s-head h2{grid-column:3/10;font-size:clamp(2.5rem,6.4vw,6rem);letter-spacing:-.045em;line-height:.9}
+.s-head .note{grid-column:10/13}
+
+/* ---------- 01 index (experience) ---------- */
+#index{margin-top:calc(var(--u)*18)}
+.idx{display:block;margin:calc(var(--u)*7) var(--margin) 0;border-collapse:collapse}
+.idx thead,.idx tbody{display:block}
+.idx tr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);border-bottom:var(--hair);align-items:baseline}
+.idx thead tr{border-bottom:var(--rule)}
+.idx th{font-size:var(--fs-cap);font-weight:700;text-align:left;padding:0 0 10px}
+.idx td{padding:18px 0 20px;text-align:left}
+.idx tbody tr{transition:background-color .12s linear,color .12s linear}
+.idx tbody tr:hover{background:var(--ink);color:var(--paper)}
+.c-no{grid-column:1/3;font-variant-numeric:tabular-nums;padding-left:8px!important}
+.c-role{grid-column:3/7;font-size:var(--fs-mid);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.c-co{grid-column:7/10}
+.c-pl{grid-column:10/12}
+.c-st{grid-column:12/13}
+.c-do{grid-column:3/10;padding-top:0!important;max-width:62ch}
+.c-do ul{list-style:none}
+.c-do li{padding-left:1.4em;text-indent:-1.4em}
+.c-do li::before{content:"— "}
+.now{display:inline-block;background:var(--accent);color:var(--ink);font-size:var(--fs-cap);font-weight:700;padding:2px 8px 3px}
+
+/* ---------- 02 formats (work) ---------- */
+.plates{margin-top:calc(var(--u)*8);row-gap:calc(var(--u)*10);align-items:start}
+.plate svg{display:block;width:100%;height:auto;overflow:visible}
+.plate svg *{vector-effect:non-scaling-stroke}
+.plate .f{fill:none;stroke:var(--ink);stroke-width:2}
+.plate .d{fill:none;stroke:var(--ink);stroke-width:1}
+.plate .dash{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4}
+.plate text{font-family:var(--font);font-size:13px;font-weight:500;fill:var(--ink)}
+.plate figcaption{border-top:var(--hair);margin-top:calc(var(--u)*2);padding-top:10px}
+.plate figcaption .cap{display:block}
+.plate figcaption b{display:block;font-size:var(--fs-mid);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.p1{grid-column:1/3}.p2{grid-column:3/5}.p3{grid-column:5/7}.p4{grid-column:8/12}
+.p5{grid-column:1/7}.p6{grid-column:7/10}.p7{grid-column:10/13}
+
+/* ---------- 03 inventory: the section that breaks the ground ---------- */
+#inventory{background:var(--ink);color:var(--paper);padding:calc(var(--u)*3) 0 calc(var(--u)*14)}
+#inventory .s-head{border-top-color:var(--paper)}
+.inv{margin-top:calc(var(--u)*9)}
+.inv h3{font-size:var(--fs-cap);font-weight:700;letter-spacing:0;line-height:1.35;padding-bottom:10px;border-bottom:2px solid var(--paper)}
+.inv ul{list-style:none}
+.inv .skills{grid-column:1/7}
+.inv .skills li{font-size:clamp(1.75rem,3.9vw,3.75rem);font-weight:700;letter-spacing:-.04em;line-height:1;padding:14px 0 16px;border-bottom:1px solid var(--paper)}
+.inv .tools{grid-column:8/13}
+.inv .tools ul{columns:2;column-gap:var(--gutter)}
+.inv .tools li{padding:9px 0 10px;border-bottom:1px solid var(--paper);break-inside:avoid;display:flex;gap:12px}
+.inv .tools li span{font-size:var(--fs-cap);font-weight:500;font-variant-numeric:tabular-nums;min-width:1.6em;padding-top:.2em}
+
+/* ---------- 04 register (education, certificates) ---------- */
+.reg{margin-top:calc(var(--u)*7)}
+.reg h3{font-size:var(--fs-cap);font-weight:700;letter-spacing:0;line-height:1.35;padding-bottom:10px;border-bottom:var(--rule)}
+.reg ul{list-style:none}
+.reg li{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gutter);border-bottom:var(--hair);padding:14px 0 16px;align-items:baseline}
+.reg .edu{grid-column:3/8}
+.reg .edu li{grid-template-columns:repeat(5,minmax(0,1fr))}
+.reg .edu li b{grid-column:1/5;font-size:var(--fs-mid);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.reg .edu li span{grid-column:5/6}
+.reg .cert{grid-column:8/13}
+.reg .cert li{grid-template-columns:repeat(5,minmax(0,1fr))}
+.reg .cert li time{grid-column:1/2;font-weight:700;font-variant-numeric:tabular-nums}
+.reg .cert li b{grid-column:2/6;font-weight:600}
+.reg .cert li span{grid-column:2/6}
+
+/* ---------- 05 correspondence ---------- */
+#write{margin-bottom:0}
+.mail{margin-top:calc(var(--u)*10)}
+.mail a{grid-column:1/-1;font-size:clamp(1.55rem,7.9vw,7.5rem);font-weight:700;letter-spacing:-.05em;line-height:1;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;justify-self:start;margin-left:-.04em}
+.mail a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.mail .m1{grid-column:1/5;margin-top:calc(var(--u)*7)}
+.mail .m2{grid-column:7/10;margin-top:calc(var(--u)*7)}
+.mail .m3{grid-column:10/13;margin-top:calc(var(--u)*7)}
+footer{margin:calc(var(--u)*16) var(--margin) 0;padding:calc(var(--u)*2) 0 calc(var(--u)*4);border-top:var(--rule)}
+footer.g{padding-inline:0}
+footer p:first-child{grid-column:1/7}
+footer p:last-child{grid-column:10/13}
+
+/* ---------- tablet ---------- */
+@media (max-width:1000px){
+  .hero .lede{grid-column:1/9}
+  .hero .facts{grid-column:1/7;margin-top:calc(var(--u)*5)}
+  .hero .facts2{grid-column:7/13;margin-top:calc(var(--u)*5)}
+  .s-head h2{grid-column:3/13}
+  .s-head .note{grid-column:3/11;margin-top:calc(var(--u)*3)}
+  .c-role{grid-column:3/13}
+  .c-co{grid-column:3/8;padding-top:0!important}
+  .c-pl{grid-column:8/11;padding-top:0!important}
+  .c-st{grid-column:11/13;padding-top:0!important}
+  .c-do{grid-column:3/13}
+  .idx thead{display:none}
+  .idx{border-top:var(--rule)}
+  .p1{grid-column:1/4}.p2{grid-column:4/7}.p3{grid-column:7/10}.p4{grid-column:1/7}
+  .p5{grid-column:1/10}.p6{grid-column:1/7}.p7{grid-column:7/13}
+  .inv .skills,.inv .tools{grid-column:1/-1}
+  .inv .tools{margin-top:calc(var(--u)*8)}
+  .reg .edu,.reg .cert{grid-column:3/13}
+  .reg .cert{margin-top:calc(var(--u)*7)}
+  .mail .m1{grid-column:1/7}.mail .m2{grid-column:7/13}.mail .m3{grid-column:1/7;margin-top:calc(var(--u)*3)}
+  footer p:last-child{grid-column:7/13}
+}
+
+/* ---------- mobile: four columns, reading order ---------- */
+@media (max-width:640px){
+  :root{--cols:4;--gutter:12px;--margin:16px;--fs-body:1.0625rem}
+  .gridlines i:nth-child(n+5){display:none}
+  .gridlines i:nth-child(4){border-right:1px solid var(--grid-line)}
+  .t-id{grid-column:1/3}.t-clk{grid-column:3/5}
+  .t-n1{grid-column:1/3;margin-top:16px}.t-n2{grid-column:3/5;margin-top:16px}
+  .hero h1{font-size:clamp(4.6rem,27vw,10rem);line-height:.82}
+  .hero h1 span+span{margin-left:calc((100% + var(--gutter))/4 + .05em)}
+  .hero .lede,.hero .facts,.hero .facts2{grid-column:1/-1}
+  .hero .lede{margin-top:calc(var(--u)*6)}
+  .hero .facts,.hero .facts2{margin-top:calc(var(--u)*3)}
+  .day{margin-top:calc(var(--u)*8)}
+  .day .bar i span{display:none}
+  .day .bar i:nth-child(6n+1) span{display:block}
+  .day-note p{grid-column:1/-1}
+  section{margin-top:calc(var(--u)*14)}
+  #index{margin-top:calc(var(--u)*12)}
+  .s-head .no,.s-head h2,.s-head .note{grid-column:1/-1}
+  .s-head h2{margin-top:calc(var(--u)*2)}
+  .idx{margin-top:calc(var(--u)*5)}
+  .idx tr{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;padding:14px 0 16px}
+  .idx td{padding:0!important}
+  .c-no{grid-column:1/2}
+  .c-st{grid-column:2/5;grid-row:1;justify-self:end}
+  .c-role{grid-column:1/-1;margin-top:8px}
+  .c-co{grid-column:1/-1;font-weight:600;margin-top:8px}
+  .c-pl{grid-column:1/-1}
+  .c-do{grid-column:1/-1;margin-top:10px}
+  .plates{row-gap:calc(var(--u)*7)}
+  .p1{grid-column:1/3}.p2{grid-column:3/5}.p3{grid-column:1/3}.p4{grid-column:1/4}
+  .p5{grid-column:1/-1}.p6{grid-column:1/4}.p7{grid-column:1/-1}
+  .p3{align-self:start}
+  #inventory{padding-bottom:calc(var(--u)*10)}
+  .inv{margin-top:calc(var(--u)*6)}
+  .reg .edu,.reg .cert{grid-column:1/-1}
+  .reg .edu li,.reg .cert li{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px}
+  .reg .edu li b{grid-column:1/-1}.reg .edu li span{grid-column:1/-1}
+  .reg .cert li time{grid-column:1/2}.reg .cert li b,.reg .cert li span{grid-column:2/5}
+  .mail{margin-top:calc(var(--u)*6)}
+  .mail .m1,.mail .m2,.mail .m3{grid-column:1/-1;margin-top:calc(var(--u)*3)}
+  .mail .m1{margin-top:calc(var(--u)*5)}
+  footer{margin-top:calc(var(--u)*10)}
+  footer p:first-child,footer p:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="no-js">
+<div class="gridlines g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="top g">
+  <p class="t-id"><b>Alex Vale</b>Social media, content, video, AI</p>
+  <nav class="t-n1" aria-label="Sections"><a href="#index">01 Index</a><a href="#formats">02 Formats</a><a href="#inventory">03 Inventory</a></nav>
+  <nav class="t-n2" aria-label="More sections"><a href="#register">04 Register</a><a href="#write">05 Correspondence</a></nav>
+  <p class="t-clk"><b>Porto, Portugal</b><span class="tnum" data-prn-line>Remote with U.S. teams</span></p>
+</header>
+
+<main>
+<div class="hero g">
+  <h1><span>Alex</span><span>Vale</span></h1>
+  <p class="lede">Social media manager, content creator and video editor. AI specialist. Keeps Porto time and works with U.S. teams.</p>
+  <p class="cap facts">Based in Porto, Portugal.<br>Works remotely with U.S. teams over Zoom.</p>
+  <p class="cap facts2">Lived and worked in the U.S. for a year.<br>Currently enrolled at Lakeshore Institute of Design.</p>
+</div>
+
+<div class="day" role="img" aria-label="A 24-hour scale marking the current time in Porto and the current time where you are.">
+  <div class="mark m-prn" data-m-prn><span class="tag"><b data-t-prn>--:--</b><small>Porto, now</small></span></div>
+  <div class="bar" aria-hidden="true">
+    <i><span>00</span></i><i><span>01</span></i><i><span>02</span></i><i><span>03</span></i><i><span>04</span></i><i><span>05</span></i><i><span>06</span></i><i><span>07</span></i><i><span>08</span></i><i><span>09</span></i><i><span>10</span></i><i><span>11</span></i><i><span>12</span></i><i><span>13</span></i><i><span>14</span></i><i><span>15</span></i><i><span>16</span></i><i><span>17</span></i><i><span>18</span></i><i><span>19</span></i><i><span>20</span></i><i><span>21</span></i><i><span>22</span></i><i><span>23</span></i>
+  </div>
+  <div class="mark m-you" data-m-you><span class="tag"><b data-t-you>--:--</b><small>You, now</small></span></div>
+</div>
+<div class="day-note g"><p class="cap" data-diff>One day, two marks: the clock in Porto and the clock wherever this page is being read.</p></div>
+
+<section id="index">
+  <div class="s-head g">
+    <p class="cap no">01</p>
+    <h2>Index of posts held</h2>
+    <p class="cap note">Five roles, listed without dates. The first is the current one.</p>
+  </div>
+  <table class="idx">
+    <thead><tr><th class="c-no" scope="col">No.</th><th class="c-role" scope="col">Role</th><th class="c-co" scope="col">Company</th><th class="c-pl" scope="col">Place</th><th class="c-st" scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c-no">01</td><td class="c-role">Social Media Manager &amp; Content Creator</td><td class="c-co">Northbeam Media Group (NMG LLC)</td><td class="c-pl">Remote</td><td class="c-st"><span class="now">Current</span></td>
+        <td class="c-do"><ul><li>Strategic social media campaigns for engagement and brand visibility.</li><li>Creates, edits and manages video and graphic content across platforms.</li><li>Uses AI tools to streamline content production and optimise performance.</li><li>Works with a U.S.-based team over Zoom.</li></ul></td>
+      </tr>
+      <tr>
+        <td class="c-no">02</td><td class="c-role">Video Editor &amp; Social Media Manager</td><td class="c-co">Kite Studio</td><td class="c-pl">Porto</td><td class="c-st"></td>
+        <td class="c-do"><ul><li>Edited videos and ran social accounts for Halde Lager, Abbey Nine Beer and Volt Drink.</li><li>On-brand content and marketing strategies for diverse product lines.</li></ul></td>
+      </tr>
+      <tr>
+        <td class="c-no">03</td><td class="c-role">Video Production Assistant &amp; Editor</td><td class="c-co">Rushcut</td><td class="c-pl">Porto</td><td class="c-st"></td>
+        <td class="c-do"><ul><li>The full production cycle, from filming to post.</li><li>Music videos and promo content.</li></ul></td>
+      </tr>
+      <tr>
+        <td class="c-no">04</td><td class="c-role">Freelance Content Creator &amp; Brand Manager</td><td class="c-co">Various clients</td><td class="c-pl">Freelance</td><td class="c-st"></td>
+        <td class="c-do"><ul><li>End-to-end content, from concept to final production.</li><li>Spotify covers, brand visuals, marketing materials.</li></ul></td>
+      </tr>
+      <tr>
+        <td class="c-no">05</td><td class="c-role">Executive Assistant to Innovation Leader (UX/UI &amp; AI Research)</td><td class="c-co">Northline Records</td><td class="c-pl">Remote</td><td class="c-st"></td>
+        <td class="c-do"><ul><li>UX/UI prototypes, AI research, social media automation.</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="formats">
+  <div class="s-head g">
+    <p class="cap no">02</p>
+    <h2>Formats delivered</h2>
+    <p class="cap note">No project images are shown here. Each frame is drawn in code and stands for a kind of work, not for a specific piece.</p>
+  </div>
+  <div class="plates g">
+    <figure class="plate p1">
+      <svg viewBox="0 0 120 232" role="img" aria-label="Outline of an upright video frame with dimension lines"><rect class="f" x="1" y="1" width="100" height="178"/><rect class="dash" x="11" y="21" width="80" height="128"/><path class="d" d="M112 1v178M107 1h10M107 179h10M1 192h100M1 187v10M101 187v10"/><text x="1" y="214">Upright</text></svg>
+      <figcaption><b>Halde Lager</b><span class="cap">Video edits and social accounts, at Kite Studio.</span></figcaption>
+    </figure>
+    <figure class="plate p2">
+      <svg viewBox="0 0 120 232" role="img" aria-label="Outline of an upright video frame with a centre cross"><rect class="f" x="1" y="1" width="100" height="178"/><path class="d" d="M51 80v20M41 90h20"/><path class="d" d="M112 1v178M107 1h10M107 179h10M1 192h100M1 187v10M101 187v10"/><text x="1" y="214">Upright</text></svg>
+      <figcaption><b>Abbey Nine Beer</b><span class="cap">Video edits and social accounts, at Kite Studio.</span></figcaption>
+    </figure>
+    <figure class="plate p3">
+      <svg viewBox="0 0 120 232" role="img" aria-label="Outline of an upright video frame divided in thirds"><rect class="f" x="1" y="1" width="100" height="178"/><path class="dash" d="M1 60h100M1 120h100"/><path class="d" d="M112 1v178M107 1h10M107 179h10M1 192h100M1 187v10M101 187v10"/><text x="1" y="214">Upright</text></svg>
+      <figcaption><b>Volt Drink</b><span class="cap">Video edits and social accounts, at Kite Studio.</span></figcaption>
+    </figure>
+    <figure class="plate p4">
+      <svg viewBox="0 0 240 232" role="img" aria-label="Outline of a square cover with an inscribed circle and dimension lines"><rect class="f" x="1" y="1" width="178" height="178"/><circle class="d" cx="90" cy="90" r="62"/><circle class="dash" cx="90" cy="90" r="18"/><path class="d" d="M192 1v178M187 1h10M187 179h10M1 192h178M1 187v10M179 187v10"/><text x="1" y="214">Square</text></svg>
+      <figcaption><b>Spotify covers</b><span class="cap">Freelance, with brand visuals and marketing materials for various clients.</span></figcaption>
+    </figure>
+    <figure class="plate p5">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Outline of a wide video frame with a dashed inner margin and dimension lines"><rect class="f" x="1" y="1" width="608" height="342"/><rect class="dash" x="31" y="18" width="548" height="308"/><path class="d" d="M305 157v30M290 172h30"/><path class="d" d="M622 1v342M617 1h10M617 343h10M1 358h608M1 353v10M609 353v10"/><text x="1" y="382">Wide</text></svg>
+      <figcaption><b>Music videos and promo content</b><span class="cap">At Rushcut, through the full production cycle from filming to post.</span></figcaption>
+    </figure>
+    <figure class="plate p6">
+      <svg viewBox="0 0 300 400" role="img" aria-label="Outline of a blank screen wireframe with empty blocks"><rect class="f" x="1" y="1" width="268" height="342"/><path class="d" d="M1 34h268"/><rect class="d" x="21" y="56" width="130" height="92"/><rect class="d" x="171" y="56" width="78" height="92"/><path class="d" d="M21 174h228M21 196h228M21 218h150"/><rect class="dash" x="21" y="248" width="228" height="72"/><path class="d" d="M282 1v342M277 1h10M277 343h10M1 358h268M1 353v10M269 353v10"/><text x="1" y="382">Screen</text></svg>
+      <figcaption><b>UX/UI prototypes</b><span class="cap">For Northline Records, alongside AI research and social media automation.</span></figcaption>
+    </figure>
+    <figure class="plate p7">
+      <svg viewBox="0 0 300 400" role="img" aria-label="Three outlined frames, upright, square and wide, standing on one baseline"><rect class="f" x="1" y="165" width="100" height="178"/><rect class="f" x="121" y="243" width="100" height="100"/><rect class="f" x="121" y="165" width="100" height="56"/><path class="d" d="M1 358h220M1 353v10M221 353v10"/><text x="1" y="382">Set</text></svg>
+      <figcaption><b>Campaigns across platforms</b><span class="cap">Video and graphic content for Northbeam Media Group, the current post.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="inventory">
+  <div class="s-head g">
+    <p class="cap no">03</p>
+    <h2>Inventory</h2>
+    <p class="cap note">Six skills and eleven tools, as listed on the résumé.</p>
+  </div>
+  <div class="inv g">
+    <div class="skills">
+      <h3>Skills</h3>
+      <ul><li>Social media strategy &amp; management</li><li>Video editing &amp; animation</li><li>AI specialist</li><li>UX/UI design</li><li>Creative problem solving</li><li>Trend awareness</li></ul>
+    </div>
+    <div class="tools">
+      <h3>Tools</h3>
+      <ul><li><span>01</span>Adobe Creative Suite</li><li><span>02</span>ChatGPT</li><li><span>03</span>Gemini</li><li><span>04</span>Firefly</li><li><span>05</span>Runway</li><li><span>06</span>JarveePro</li><li><span>07</span>Fanzella</li><li><span>08</span>Notion</li><li><span>09</span>Canva</li><li><span>10</span>CapCut</li><li><span>11</span>OpusAI</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="register" style="margin-top:calc(var(--u)*14)">
+  <div class="s-head g">
+    <p class="cap no">04</p>
+    <h2>Register</h2>
+    <p class="cap note">Schools attended and certificates held.</p>
+  </div>
+  <div class="reg g">
+    <div class="edu">
+      <h3>Education</h3>
+      <ul>
+        <li><b>Lakeshore Institute of Design</b><span class="cap">Enrolled</span></li>
+        <li><b>International School of Porto</b></li>
+        <li><b>Riverside High School, Ohio</b></li>
+      </ul>
+    </div>
+    <div class="cert">
+      <h3>Certificates</h3>
+      <ul>
+        <li><time datetime="2024">2024</time><b>AI Expert Certification</b><span class="cap">Digital Skills Lab</span></li>
+        <li><time datetime="2021">2021</time><b>Social Media Manager Certification</b><span class="cap">Socialworks Academy</span></li>
+        <li><time datetime="2018">2018</time><b>Graphic Designer Certification</b><span class="cap">Pixel Guild</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="write">
+  <div class="s-head g">
+    <p class="cap no">05</p>
+    <h2>Correspondence</h2>
+    <p class="cap note">One address. No form.</p>
+  </div>
+  <div class="mail g">
+    <a href="mailto:hello@example.com">hello@example.com</a>
+    <p class="m1">For social media management, content, video editing and AI work. Remote collaboration with international teams.</p>
+    <p class="cap m2"><b>Where</b><br>Porto, Portugal</p>
+    <p class="cap m3"><b>Clock</b><br><span class="tnum" data-prn-foot>Porto time</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="g">
+  <p class="cap">Alex Vale. Portfolio edition.</p>
+  <p class="cap">Set in Familjen Grotesk on a twelve-column grid.</p>
+</footer>
+
+<script>
+(function(){
+  var TZ='Europe/Belgrade'; // the IANA zone Porto keeps
+  var fmt;
+  try{fmt=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});}catch(e){return;}
+  document.body.classList.remove('no-js');
+  var q=function(s){return document.querySelector(s)};
+  var mP=q('[data-m-prn]'),mY=q('[data-m-you]'),tP=q('[data-t-prn]'),tY=q('[data-t-you]');
+  var diff=q('[data-diff]'),line=q('[data-prn-line]'),foot=q('[data-prn-foot]');
+  function pad(n){return (n<10?'0':'')+n}
+  function place(el,mins){var f=mins/1440;el.style.left=(f*100)+'%';el.classList.toggle('flip',f>.5)}
+  function tick(){
+    var now=new Date(),p=fmt.formatToParts(now),h=0,m=0;
+    p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});
+    var pm=h*60+m, ym=now.getHours()*60+now.getMinutes();
+    var ps=pad(h)+':'+pad(m), ys=pad(now.getHours())+':'+pad(now.getMinutes());
+    tP.textContent=ps;tY.textContent=ys;place(mP,pm);place(mY,ym);
+    line.textContent=ps+' now. Remote with U.S. teams';
+    foot.textContent=ps+' in Porto as you read this';
+    var d=pm-ym; if(d>720)d-=1440; if(d<-720)d+=1440;
+    var a=Math.abs(d), hrs=Math.floor(a/60), mn=a%60;
+    var span=(hrs?hrs+(hrs===1?' hour':' hours'):'')+(hrs&&mn?' ':'')+(mn?mn+' minutes':'');
+    diff.textContent = d===0
+      ? 'One day, two marks, and right now they agree: you are on Porto time.'
+      : 'One day, two marks. Porto is '+span+(d>0?' ahead of':' behind')+' the clock on your device.';
+  }
+  tick();setInterval(tick,20000);
+})();
+</script>
+</body>
+</html>

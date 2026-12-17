@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Vale: social media, content and video editing</title>
+<meta name="description" content="Portfolio of Alex Vale, social media manager, content creator and video editor in Porto, Portugal, working remotely with U.S. teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: change the look here ---------- */
+:root {
+  /* colour */
+  --ink: #15120F;
+  --paper: #FFFDF4;
+  --ground: #D9E8DC;      /* pale celadon, the dominant ground */
+  --teal: #0F7A73;        /* the "screen" */
+  --mango: #FF9A1F;       /* clip label 1 */
+  --rec: #EE3A24;         /* record red: playhead, stamps */
+
+  /* type */
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Martian Mono", ui-monospace, "Courier New", monospace;
+
+  /* shape */
+  --bw: 3px;                       /* one border weight, everywhere */
+  --radius: 0;                     /* sharp variant */
+  --sh-s: 4px 4px 0 var(--ink);    /* shadows grow with the element */
+  --sh-m: 7px 7px 0 var(--ink);
+  --sh-l: 12px 12px 0 var(--ink);
+  --press: 90ms;
+
+  /* layout */
+  --pad: clamp(16px, 4vw, 56px);
+  --bar-h: 54px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 34px); }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: var(--bw) solid var(--rec); outline-offset: 3px; }
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.skip {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: 12px 16px;
+}
+.skip:focus { left: 0; }
+
+/* ---------- Transport bar (sticky) ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: var(--bw) solid var(--ink);
+}
+.bar__cells { display: flex; align-items: stretch; min-height: var(--bar-h); }
+.bar__cells > * { border-right: var(--bw) solid var(--ink); display: flex; align-items: center; padding: 0 18px; }
+.bar__cells > *:last-child { border-right: 0; }
+.bar__id {
+  font-family: var(--f-display); font-weight: 900; font-size: 1.6rem; letter-spacing: .01em;
+  text-decoration: none; background: var(--ink); color: var(--paper);
+}
+.bar__now { flex: 1; gap: 10px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.bar__now b { font-weight: 600; background: var(--mango); border: var(--bw) solid var(--ink); padding: 3px 8px; }
+.bar__nav { gap: 22px; }
+.bar__nav a { text-decoration: none; padding: 4px 0; border-bottom: var(--bw) solid transparent; }
+.bar__nav a:hover { border-bottom-color: var(--ink); }
+.bar__tc { font-size: .8125rem; letter-spacing: .04em; gap: 8px; font-variant-numeric: tabular-nums; }
+.dot { width: 11px; height: 11px; background: var(--rec); border-radius: 50%; border: 2px solid var(--ink); flex: none; animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { background: var(--paper); } }
+.bar__mail { background: var(--rec); text-decoration: none; transition: background var(--press) linear; }
+.bar__mail:hover, .bar__mail:active { background: var(--mango); }
+
+/* scrub strip: ruler ticks + playhead that follows the scroll */
+.scrub {
+  position: relative; height: 16px;
+  border-top: var(--bw) solid var(--ink);
+  background-color: var(--ground);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M1 0v16M13 9v7M25 9v7M37 9v7' stroke='%2315120F' stroke-width='2'/%3E%3C/svg%3E");
+}
+.scrub__head {
+  position: absolute; top: -3px; left: 0; width: 15px; height: 19px; margin-left: -7px;
+  background: var(--rec); border: var(--bw) solid var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* ---------- Shared bits ---------- */
+.wrap { padding-left: var(--pad); padding-right: var(--pad); }
+.box { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--radius); }
+.strip {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  padding: 8px 12px; border-bottom: var(--bw) solid var(--ink);
+  background: var(--ink); color: var(--paper);
+}
+.strip span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip span:last-child { flex: none; }
+.h2 {
+  font-family: var(--f-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(3.4rem, 9.5vw, 8.5rem); line-height: .84; letter-spacing: -.005em;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono); font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; color: var(--ink);
+  background: var(--mango); border: var(--bw) solid var(--ink); border-radius: var(--radius);
+  padding: 14px 18px; box-shadow: var(--sh-s);
+  transition: transform var(--press) linear, box-shadow var(--press) linear;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+/* email + copy fused into one unit */
+.fuse {
+  display: inline-flex; max-width: 100%;
+  border: var(--bw) solid var(--ink); background: var(--paper); box-shadow: var(--sh-m);
+  transition: transform var(--press) linear, box-shadow var(--press) linear;
+}
+.fuse:active { transform: translate(7px, 7px); box-shadow: 0 0 0 var(--ink); }
+.fuse__addr {
+  font-family: var(--f-mono); font-size: clamp(.8rem, 2.6vw, 1rem); font-weight: 600; text-decoration: none;
+  padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center;
+}
+.fuse__addr:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.fuse__btn {
+  font-family: var(--f-mono); font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  border: 0; border-left: var(--bw) solid var(--ink); background: var(--rec); color: var(--ink);
+  padding: 0 18px; cursor: pointer; flex: none; min-width: 9.5em;
+}
+.fuse__btn:hover { background: var(--mango); }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: clamp(22px, 3.5vw, 44px); padding-bottom: clamp(48px, 7vw, 96px); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 30px; align-items: start; }
+.monitor { box-shadow: var(--sh-l); }
+.monitor__frame {
+  position: relative; container-type: inline-size;
+  background: var(--teal); color: var(--paper);
+  padding: clamp(26px, 4.5vw, 60px) clamp(18px, 4vw, 56px) clamp(22px, 3.5vw, 44px);
+  overflow: hidden;
+}
+.safe { position: absolute; width: 26px; height: 26px; border: 0 solid var(--paper); }
+.safe--tl { top: 12px; left: 12px; border-top-width: var(--bw); border-left-width: var(--bw); }
+.safe--tr { top: 12px; right: 12px; border-top-width: var(--bw); border-right-width: var(--bw); }
+.safe--bl { bottom: 12px; left: 12px; border-bottom-width: var(--bw); border-left-width: var(--bw); }
+.safe--br { bottom: 12px; right: 12px; border-bottom-width: var(--bw); border-right-width: var(--bw); }
+.name {
+  font-family: var(--f-display); font-weight: 900; text-transform: uppercase;
+  font-size: 33cqw; line-height: .8; letter-spacing: -.01em;
+}
+.name span { display: block; }
+.name span + span { margin-left: 9cqw; }
+.lower { position: relative; margin-top: clamp(14px, 2.4cqw, 30px); max-width: 620px; transform: rotate(-1.2deg); }
+.lower__role {
+  display: inline-block; background: var(--mango); color: var(--ink);
+  border: var(--bw) solid var(--ink); box-shadow: var(--sh-m);
+  font-weight: 700; font-size: clamp(1.05rem, 2.6cqw, 1.5rem); line-height: 1.2; padding: 12px 16px;
+}
+.lower__where {
+  display: inline-block; background: var(--paper); color: var(--ink);
+  border: var(--bw) solid var(--ink); border-top: 0; margin-left: 22px; padding: 7px 12px;
+}
+.stamp {
+  position: absolute; top: clamp(20px, 5cqw, 60px); right: clamp(18px, 5cqw, 64px);
+  background: var(--rec); color: var(--ink); border: var(--bw) solid var(--ink); box-shadow: var(--sh-s);
+  padding: 9px 12px; transform: rotate(5deg); text-align: center; line-height: 1.6;
+}
+.transport { display: flex; border-top: var(--bw) solid var(--ink); }
+.transport > * { border-right: var(--bw) solid var(--ink); padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.transport > *:last-child { border-right: 0; flex: 1; }
+.transport__play { background: var(--mango); text-decoration: none; transition: background var(--press) linear; }
+.transport__play:hover, .transport__play:active { background: var(--rec); }
+.tri { width: 0; height: 0; border-left: 13px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+.side { display: grid; gap: 30px; }
+.bin { box-shadow: var(--sh-m); }
+.bin li + li { border-top: var(--bw) solid var(--ink); }
+.bin a {
+  display: grid; grid-template-columns: 16px 1fr auto; gap: 12px; align-items: center;
+  padding: 13px 12px; text-decoration: none; font-weight: 500;
+  transition: background var(--press) linear;
+}
+.bin a:hover, .bin a:focus-visible { background: var(--mango); }
+.bin a:active { background: var(--rec); }
+.chip { width: 16px; height: 16px; border: var(--bw) solid var(--ink); background: var(--c, var(--mango)); }
+.note {
+  background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: var(--sh-s);
+  padding: 20px 18px 18px; transform: rotate(1.6deg); position: relative;
+}
+.note::before { /* tape */
+  content: ""; position: absolute; top: -13px; left: 38%; width: 78px; height: 22px;
+  background: var(--mango); border: var(--bw) solid var(--ink); transform: rotate(-4deg);
+}
+.note p { font-size: 1.02rem; }
+.note .mono { display: block; margin-bottom: 8px; }
+.scribble { position: relative; white-space: nowrap; }
+.scribble svg { position: absolute; left: -2%; bottom: -8px; width: 104%; height: 10px; overflow: visible; }
+
+.hero__cta { margin-top: clamp(34px, 5vw, 58px); display: flex; flex-wrap: wrap; gap: 20px 34px; align-items: center; }
+.hero__cta p { max-width: 30ch; font-weight: 500; }
+
+/* ---------- Work ---------- */
+.work { background: var(--paper); border-top: var(--bw) solid var(--ink); border-bottom: var(--bw) solid var(--ink); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(56px, 8vw, 120px); }
+.work__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 24px; align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+.work__head > p { border-left: var(--bw) solid var(--ink); padding-left: 14px; font-size: .98rem; }
+.clips { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px; }
+.clip { border: var(--bw) solid var(--ink); background: var(--paper); box-shadow: var(--sh-m); display: flex; flex-direction: column; min-width: 0; }
+.clip__art { position: relative; height: 230px; overflow: hidden; border-bottom: var(--bw) solid var(--ink); }
+.clip__body { padding: 16px 16px 18px; }
+.clip__body h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: 2rem; line-height: .95; margin-bottom: 6px; }
+.clip__body p { font-size: .97rem; }
+.word { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; line-height: .8; white-space: nowrap; }
+
+.clip--nmg { grid-column: span 12; flex-direction: row; flex-wrap: wrap; box-shadow: var(--sh-l); }
+.clip--nmg .strip { flex: 0 0 100%; min-width: 0; max-width: 100%; }
+.clip--nmg .clip__body { flex: 1 1 300px; padding: 26px 24px; align-self: center; }
+.clip--nmg .clip__body h3 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+.clip--nmg .clip__body p { max-width: 46ch; font-size: 1.05rem; }
+.clip--nmg .clip__art { flex: 1.3 1 420px; height: auto; min-height: 230px; border-bottom: 0; border-left: var(--bw) solid var(--ink); background: var(--ground); padding: 22px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: var(--bw) solid var(--ink); background: var(--paper); height: 100%; min-height: 186px; grid-template-rows: auto 1fr 1fr; }
+.cal > * { border-right: var(--bw) solid var(--ink); border-bottom: var(--bw) solid var(--ink); padding: 5px; min-width: 0; }
+.cal > *:nth-child(7n) { border-right: 0; }
+.cal > *:nth-last-child(-n+7) { border-bottom: 0; }
+.cal__d { text-align: center; background: var(--ink); color: var(--paper); }
+.cal i { display: block; font-style: normal; border: var(--bw) solid var(--ink); padding: 4px 3px; font-size: .5625rem; text-align: center; overflow: hidden; }
+.cal .v { background: var(--rec); } .cal .g { background: var(--mango); } .cal .a { background: var(--teal); color: var(--paper); }
+.cal .tilt { transform: rotate(-5deg) translateY(4px); box-shadow: 3px 3px 0 var(--ink); }
+
+.clip--bav { grid-column: span 5; }
+.clip--bav .clip__art { background: var(--mango); height: 300px; }
+.clip--bav .word { position: absolute; left: -10px; bottom: 26px; font-size: 13rem; }
+.crop { position: absolute; top: 18px; bottom: 18px; right: 18%; aspect-ratio: 9 / 16; border: var(--bw) solid var(--ink); transform: rotate(3deg); }
+.crop b { position: absolute; top: -3px; left: -3px; background: var(--ink); color: var(--paper); padding: 4px 7px; }
+
+.clip--trap { grid-column: span 4; margin-top: 44px; }
+.clip--trap .clip__art { background: var(--ground); display: flex; flex-direction: column; justify-content: space-between; padding: 18px 16px 0; height: 256px; }
+.clip--trap .word { font-size: clamp(3.6rem, 6.2vw, 5.6rem); }
+.wave { width: 100%; height: 96px; }
+
+.clip--volt { grid-column: span 3; }
+.clip--volt .clip__art { background: var(--rec); height: 300px; }
+.clip--volt .word { position: absolute; top: 14px; left: 12px; font-size: clamp(7rem, 11vw, 10.5rem); }
+.cuts { position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; height: 44px; }
+.cuts span { border: var(--bw) solid var(--ink); background: var(--paper); flex: 3; }
+.cuts span:nth-child(2) { flex: 5; background: var(--mango); margin: 0 7px; transform: translateY(-9px) rotate(-2deg); }
+.cuts span:nth-child(3) { flex: 2; background: var(--ink); }
+
+.clip--super { grid-column: span 3; }
+.clip--super .clip__art { background: var(--ink); display: grid; align-content: center; }
+.film { display: flex; gap: 0; transform: rotate(-4deg) scale(1.12); }
+.film div { flex: 1; border: var(--bw) solid var(--paper); border-left-width: 0; padding: 16px 6px; position: relative; color: var(--ink); }
+.film div:first-child { border-left-width: var(--bw); }
+.film div::before, .film div::after { content: ""; position: absolute; left: 8px; right: 8px; height: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Crect width='8' height='7' fill='%23FFFDF4'/%3E%3C/svg%3E"); }
+.film div::before { top: 4px; } .film div::after { bottom: 4px; }
+.film b { display: block; padding: 22px 0; text-align: center; border: var(--bw) solid var(--ink); }
+.film div:nth-child(1) b { background: var(--mango); }
+.film div:nth-child(2) b { background: var(--paper); }
+.film div:nth-child(3) b { background: var(--rec); }
+
+.clip--spot { grid-column: span 4; transform: rotate(-1.4deg); margin-top: 30px; }
+.clip--spot .clip__art { background: var(--teal); }
+.cover { position: absolute; width: 132px; height: 132px; border: var(--bw) solid var(--ink); box-shadow: var(--sh-s); }
+.cover--1 { left: 7%; top: 30px; background: var(--mango); transform: rotate(-7deg); }
+.cover--2 { left: 35%; top: 62px; background: var(--paper); transform: rotate(4deg); }
+.cover--3 { right: 6%; top: 22px; background: var(--rec); transform: rotate(9deg); }
+.cover svg { width: 100%; height: 100%; }
+
+.clip--northline { grid-column: span 5; }
+.clip--northline .clip__art { background: var(--ground); padding: 20px; display: flex; gap: 18px; align-items: center; }
+.wire { flex: none; width: 104px; height: 100%; border: var(--bw) solid var(--ink); background: var(--paper); padding: 8px; display: grid; gap: 7px; align-content: start; transform: rotate(-3deg); box-shadow: var(--sh-s); }
+.wire span { display: block; height: 12px; border: var(--bw) solid var(--ink); }
+.wire span:nth-child(1) { background: var(--ink); }
+.wire span:nth-child(2) { height: 62px; background: var(--mango); }
+.wire span:nth-child(4) { width: 60%; }
+.wire span:nth-child(5) { background: var(--rec); width: 70%; height: 20px; margin-top: 6px; }
+.flow { flex: 1; display: grid; gap: 0; min-width: 0; }
+.flow b { border: var(--bw) solid var(--ink); background: var(--paper); padding: 9px 10px; justify-self: start; }
+.flow b:nth-of-type(2) { margin-left: 14%; background: var(--teal); color: var(--paper); }
+.flow b:nth-of-type(3) { margin-left: 28%; background: var(--mango); }
+.flow i { width: var(--bw); height: 16px; background: var(--ink); margin-left: calc(14% + 20px); }
+.flow i:nth-of-type(2) { margin-left: calc(28% + 20px); }
+
+/* ---------- Experience: the sequence ---------- */
+.exp { padding-top: clamp(64px, 10vw, 150px); padding-bottom: clamp(48px, 7vw, 90px); }
+.exp__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 30px; margin-bottom: 26px; }
+.exp__head .h2 { margin-left: -.04em; }
+.tag { display: inline-block; background: var(--paper); border: var(--bw) solid var(--ink); padding: 7px 10px; transform: rotate(-2deg); box-shadow: var(--sh-s); }
+.tracks { border: var(--bw) solid var(--ink); background: var(--paper); box-shadow: var(--sh-l); }
+.track { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
+.track + .track { border-top: var(--bw) solid var(--ink); }
+.track__head { border-right: var(--bw) solid var(--ink); background: var(--ink); color: var(--paper); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.track__head strong { font-family: var(--f-display); font-weight: 900; font-size: 2.1rem; line-height: 1; }
+.track__head span { display: flex; gap: 5px; }
+.track__head i { font-style: normal; width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--paper); font-family: var(--f-mono); font-size: .625rem; font-weight: 600; }
+.track__head i.on { background: var(--mango); color: var(--ink); }
+.track__lane {
+  padding: 14px 16px 18px; min-width: 0;
+  background-color: var(--ground);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='8'%3E%3Cpath d='M1 0v8' stroke='%2315120F' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+.seg { width: var(--w, 100%); margin-left: var(--x, 0); background: var(--c, var(--paper)); color: var(--fg, var(--ink)); border: var(--bw) solid var(--ink); box-shadow: var(--sh-s); }
+.seg__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 7px 12px; border-bottom: var(--bw) solid var(--ink); background: var(--paper); color: var(--ink); }
+.seg__main { padding: 14px 16px 16px; }
+.seg h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 3.1vw, 2.6rem); line-height: .95; margin-bottom: 10px; }
+.seg li { position: relative; padding-left: 20px; font-size: .98rem; max-width: 68ch; }
+.seg li + li { margin-top: 4px; }
+.seg li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: var(--bw); background: currentColor; }
+.now { background: var(--rec); color: var(--ink); border: var(--bw) solid var(--ink); padding: 1px 7px; margin: -4px 0; }
+
+/* ---------- Kit: skills + tools ---------- */
+.kit { background: var(--mango); border-top: var(--bw) solid var(--ink); border-bottom: var(--bw) solid var(--ink); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(60px, 8vw, 110px); }
+.kit__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 60px); align-items: start; margin-top: clamp(24px, 4vw, 48px); }
+.fx { box-shadow: var(--sh-l); }
+.fx li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 14px; }
+.fx li + li { border-top: var(--bw) solid var(--ink); }
+.fx li:nth-child(3) { background: var(--teal); color: var(--paper); }
+.fx li:nth-child(5) { background: var(--ground); }
+.fx__name { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.55rem, 3.3vw, 2.7rem); line-height: .95; }
+.sw { width: 46px; height: 24px; border: var(--bw) solid var(--ink); background: var(--paper); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: -3px; right: -3px; width: 24px; height: 24px; background: var(--rec); border: var(--bw) solid var(--ink); }
+.plug { padding-top: 6px; }
+.plug h3 { margin-bottom: 18px; }
+.plug ul { display: flex; flex-wrap: wrap; gap: 12px 10px; align-items: center; }
+.plug li { border: var(--bw) solid var(--ink); background: var(--paper); padding: 9px 13px; font-weight: 700; box-shadow: var(--sh-s); }
+.plug li.big { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: 2.2rem; line-height: 1; padding: 10px 14px 8px; box-shadow: var(--sh-m); }
+.plug li.k { background: var(--ink); color: var(--paper); }
+.plug li.t { background: var(--teal); color: var(--paper); }
+.plug li.r { background: var(--rec); }
+.plug li.g { background: var(--ground); }
+.plug li.l { transform: rotate(-3deg); } .plug li.rr { transform: rotate(2.5deg); }
+.plug p { margin-top: 26px; max-width: 34ch; font-weight: 500; }
+
+/* ---------- Credits: education + certifications ---------- */
+.credits { background: var(--ink); color: var(--paper); padding-top: clamp(70px, 10vw, 140px); padding-bottom: clamp(70px, 10vw, 140px); text-align: center; }
+.credits .h2 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.credits h3 { color: var(--mango); margin: clamp(40px, 6vw, 72px) 0 18px; }
+.roll { max-width: 880px; margin: 0 auto; }
+.roll div { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 7px 0; align-items: baseline; }
+.roll dt { text-align: right; color: var(--ground); }
+.roll dd { text-align: left; font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.05; }
+.credits__extra { margin: clamp(44px, 6vw, 76px) auto 0; max-width: 40ch; font-size: 1.05rem; }
+.credits__extra b { display: inline-block; background: var(--paper); color: var(--ink); padding: 0 6px; transform: rotate(-1.5deg); }
+
+/* ---------- Contact ---------- */
+.contact { padding-top: clamp(50px, 8vw, 120px); padding-bottom: clamp(60px, 8vw, 110px); position: relative; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.contact .h2 { font-size: clamp(4rem, 13vw, 12.5rem); }
+.contact .h2 em { font-style: normal; display: inline-block; background: var(--rec); border: var(--bw) solid var(--ink); box-shadow: var(--sh-m); padding: .04em .1em 0; margin-left: -.1em; transform: rotate(-2deg); }
+.contact__lead { margin: 30px 0 26px; max-width: 36ch; font-size: 1.15rem; font-weight: 500; }
+.export { box-shadow: var(--sh-l); transform: rotate(1.8deg); }
+.export dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); border-bottom: var(--bw) solid var(--ink); }
+.export dt { padding: 13px 12px; border-right: var(--bw) solid var(--ink); background: var(--ground); display: flex; align-items: center; }
+.export dd { padding: 11px 14px; font-weight: 500; overflow-wrap: anywhere; }
+.export__go { padding: 16px; display: flex; justify-content: flex-end; background: var(--teal); }
+
+footer { border-top: var(--bw) solid var(--ink); background: var(--paper); display: flex; flex-wrap: wrap; }
+footer > * { padding: 16px 18px; border-right: var(--bw) solid var(--ink); }
+footer > :nth-child(2) { flex: 1; }
+footer > :last-child { border-right: 0; background: var(--ink); color: var(--paper); text-decoration: none; }
+footer > :last-child:hover { background: var(--rec); color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .bar__nav { display: none; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .clip--bav, .clip--northline { grid-column: span 7; }
+  .clip--trap, .clip--spot { grid-column: span 5; }
+  .clip--volt, .clip--super { grid-column: span 6; }
+  .clip--trap { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .bar__now { visibility: hidden; padding: 0; }
+  .bar__cells > * { padding: 0 10px; }
+  .bar__now { display: none; }
+  .bar__tc { flex: 1; justify-content: center; font-size: .75rem; }
+  .bar__id { font-size: 1.4rem; }
+  .film { transform: rotate(-4deg) scale(1.04); }
+  .side { grid-template-columns: minmax(0, 1fr); }
+  .note { margin: 0 6px; }
+  .stamp { position: static; display: inline-block; margin: 20px 0 0 8px; }
+  .transport > *:nth-child(2) { display: none; }
+  .work__head, .kit__grid, .contact__grid { grid-template-columns: minmax(0, 1fr); }
+  .clips { gap: 28px; }
+  .clips > .clip { grid-column: span 12; margin-top: 0; }
+  .clip--nmg .clip__art { border-left: 0; border-top: var(--bw) solid var(--ink); padding: 14px; flex-basis: 100%; }
+  .clip--nmg .clip__body { padding: 18px 16px; }
+  .clip--spot { transform: rotate(-1deg); }
+  .track { grid-template-columns: minmax(0, 1fr); }
+  .track__head { flex-direction: row; align-items: center; justify-content: space-between; border-right: 0; border-bottom: var(--bw) solid var(--ink); padding: 6px 12px; }
+  .track__head strong { font-size: 1.5rem; }
+  .track__lane { padding: 14px 12px 18px; }
+  .seg { width: auto; margin-left: 0; margin-right: 4px; }
+  .fx li { grid-template-columns: minmax(0, 1fr) auto; }
+  .fx li > .mono { display: none; }
+  .roll div { grid-template-columns: 1fr; gap: 0; padding: 10px 0; }
+  .roll dt, .roll dd { text-align: center; }
+  .export { transform: rotate(1deg); margin-right: 8px; }
+  .export dl div { grid-template-columns: 78px minmax(0, 1fr); }
+  .fuse { display: flex; flex-direction: column; }
+  .fuse__btn { border-left: 0; border-top: var(--bw) solid var(--ink); padding: 13px 18px; }
+  footer > * { border-right: 0; flex: 1 1 100%; border-bottom: var(--bw) solid var(--ink); }
+  footer > :last-child { border-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip mono" href="#main">Skip to the work</a>
+
+<header class="bar">
+  <div class="bar__cells">
+    <a class="bar__id" href="#top" aria-label="Alex Vale, back to top">A.VALE</a>
+    <div class="bar__now mono" aria-hidden="true"><span>Now playing</span> <b id="now">Intro</b></div>
+    <nav class="bar__nav mono" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#kit">Kit</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <div class="bar__tc mono" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
+    <a class="bar__mail mono" href="mailto:hello@example.com">Email&nbsp;→</a>
+  </div>
+  <div class="scrub" aria-hidden="true"><div class="scrub__head" id="head"></div></div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" id="top" data-seq="Intro">
+    <div class="hero__grid">
+      <div class="monitor box">
+        <div class="strip mono"><span>Program ▸ alex_vale_FINAL_v7_actually-final.mp4</span><span>25 fps</span></div>
+        <div class="monitor__frame">
+          <i class="safe safe--tl"></i><i class="safe safe--tr"></i><i class="safe safe--bl"></i><i class="safe safe--br"></i>
+          <h1 class="name"><span>Alex</span><span>Vale</span></h1>
+          <div class="lower">
+            <p class="lower__role">Social media manager, content creator &amp; video editor. Also the AI guy.</p><br>
+            <p class="lower__where mono">Porto, Portugal</p>
+          </div>
+          <p class="stamp mono">Porto ⇄ U.S.<br>remote, over Zoom</p>
+        </div>
+        <div class="transport mono">
+          <a class="transport__play" href="#work"><i class="tri"></i>Roll the work</a>
+          <span>Source: Porto</span>
+          <span>Output: wherever your team is</span>
+        </div>
+      </div>
+
+      <div class="side">
+        <nav class="bin box" aria-label="Project bin">
+          <div class="strip mono"><span>Project bin</span><span>5 items</span></div>
+          <ul>
+            <li><a href="#work"><i class="chip" style="--c:var(--mango)"></i>Selects (the work)<span class="mono">.seq</span></a></li>
+            <li><a href="#experience"><i class="chip" style="--c:var(--teal)"></i>Experience<span class="mono">.seq</span></a></li>
+            <li><a href="#kit"><i class="chip" style="--c:var(--rec)"></i>Skills &amp; plug-ins<span class="mono">.fx</span></a></li>
+            <li><a href="#credits"><i class="chip" style="--c:var(--ink)"></i>School &amp; certificates<span class="mono">.txt</span></a></li>
+            <li><a href="#contact"><i class="chip" style="--c:var(--paper)"></i>Contact<span class="mono">.eml</span></a></li>
+          </ul>
+        </nav>
+        <div class="note">
+          <span class="mono">Note left on the timeline</span>
+          <p>I plan the campaign, cut the video, design the graphic and post it. AI tools take the
+            <span class="scribble">boring parts<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 18 1, 30 9, 47 5 S 78 2, 92 6 S 112 4, 118 3" fill="none" stroke="#EE3A24" stroke-width="3.5" stroke-linecap="round"/></svg></span>,
+            so the good parts get the hours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__cta">
+      <div class="fuse">
+        <a class="fuse__addr" href="mailto:hello@example.com">hello@example.com</a>
+        <button class="fuse__btn" type="button" data-copy="hello@example.com">Copy address</button>
+      </div>
+      <p>One inbox. No form, no chatbot, no “let’s hop on a discovery call”.</p>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="work wrap" id="work" data-seq="Selects">
+    <div class="work__head">
+      <div>
+        <p class="mono">Bin 01 / who the cuts were for</p>
+        <h2 class="h2">Selects.</h2>
+      </div>
+      <p>Honest caption: these tiles are drawn in code, not screenshots. The client footage isn’t on this page yet. Ask and I’ll send the real clips.</p>
+    </div>
+
+    <div class="clips">
+      <article class="clip clip--nmg">
+        <div class="strip mono"><span>C001 · NMG_social · on the timeline now</span><span>Remote</span></div>
+        <div class="clip__body">
+          <h3>Northbeam Media Group</h3>
+          <p>The current gig. Campaign strategy, then the video and graphic content that carries it, across platforms, with a U.S.-based team on the other end of a Zoom call.</p>
+        </div>
+        <div class="clip__art" aria-hidden="true">
+          <div class="cal mono">
+            <span class="cal__d">M</span><span class="cal__d">T</span><span class="cal__d">W</span><span class="cal__d">T</span><span class="cal__d">F</span><span class="cal__d">S</span><span class="cal__d">S</span>
+            <span><i class="v">Vid</i></span><span></span><span><i class="g">Gfx</i></span><span><i class="a tilt">AI</i></span><span><i class="v">Vid</i></span><span></span><span><i class="g">Gfx</i></span>
+            <span></span><span><i class="g">Gfx</i></span><span><i class="v tilt">Vid</i></span><span></span><span><i class="a">AI</i></span><span><i class="v">Vid</i></span><span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="clip clip--bav">
+        <div class="strip mono"><span>C002 · halde_lager</span><span>Kite Studio</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <span class="word">Halde</span>
+          <span class="crop"><b class="mono">9:16</b></span>
+        </div>
+        <div class="clip__body">
+          <h3>Halde Lager</h3>
+          <p>Edited the videos and ran the social accounts. Same beer, reframed for every feed it had to live in.</p>
+        </div>
+      </article>
+
+      <article class="clip clip--trap">
+        <div class="strip mono"><span>C003 · abbey_nine</span><span>Kite Studio</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <span class="word">Abbey Nine</span>
+          <svg class="wave" viewBox="0 0 300 96" preserveAspectRatio="none"><rect x="1.5" y="78" width="7" height="22" fill="#15120F"/><rect x="11.5" y="62" width="7" height="38" fill="#15120F"/><rect x="21.5" y="44" width="7" height="56" fill="#15120F"/><rect x="31.5" y="66" width="7" height="34" fill="#15120F"/><rect x="41.5" y="30" width="7" height="70" fill="#15120F"/><rect x="51.5" y="12" width="7" height="88" fill="#15120F"/><rect x="61.5" y="48" width="7" height="52" fill="#15120F"/><rect x="71.5" y="70" width="7" height="30" fill="#15120F"/><rect x="81.5" y="38" width="7" height="62" fill="#15120F"/><rect x="91.5" y="6" width="7" height="94" fill="#EE3A24"/><rect x="101.5" y="24" width="7" height="76" fill="#15120F"/><rect x="111.5" y="56" width="7" height="44" fill="#15120F"/><rect x="121.5" y="74" width="7" height="26" fill="#15120F"/><rect x="131.5" y="60" width="7" height="40" fill="#15120F"/><rect x="141.5" y="34" width="7" height="66" fill="#15120F"/><rect x="151.5" y="16" width="7" height="84" fill="#15120F"/><rect x="161.5" y="42" width="7" height="58" fill="#15120F"/><rect x="171.5" y="68" width="7" height="32" fill="#15120F"/><rect x="181.5" y="52" width="7" height="48" fill="#15120F"/><rect x="191.5" y="26" width="7" height="74" fill="#15120F"/><rect x="201.5" y="8" width="7" height="92" fill="#EE3A24"/><rect x="211.5" y="36" width="7" height="64" fill="#15120F"/><rect x="221.5" y="64" width="7" height="36" fill="#15120F"/><rect x="231.5" y="76" width="7" height="24" fill="#15120F"/><rect x="241.5" y="50" width="7" height="50" fill="#15120F"/><rect x="251.5" y="28" width="7" height="72" fill="#15120F"/><rect x="261.5" y="58" width="7" height="42" fill="#15120F"/><rect x="271.5" y="72" width="7" height="28" fill="#15120F"/><rect x="281.5" y="40" width="7" height="60" fill="#15120F"/><rect x="291.5" y="20" width="7" height="80" fill="#15120F"/></svg>
+        </div>
+        <div class="clip__body">
+          <h3>Abbey Nine Beer</h3>
+          <p>Video edits and social management, kept on-brand for a very different product line.</p>
+        </div>
+      </article>
+
+      <article class="clip clip--volt">
+        <div class="strip mono"><span>C004 · volt</span><span>Kite Studio</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <span class="word">Volt</span>
+          <div class="cuts"><span></span><span></span><span></span></div>
+        </div>
+        <div class="clip__body">
+          <h3>Volt Drink</h3>
+          <p>Edits and accounts, third brand on the same desk.</p>
+        </div>
+      </article>
+
+      <article class="clip clip--super">
+        <div class="strip mono"><span>C005 · music_videos</span><span>Rushcut</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <div class="film mono"><div><b>Shoot</b></div><div><b>Edit</b></div><div><b>Post</b></div></div>
+        </div>
+        <div class="clip__body">
+          <h3>Music videos &amp; promos</h3>
+          <p>The whole production cycle at Rushcut, from filming through post.</p>
+        </div>
+      </article>
+
+      <article class="clip clip--spot">
+        <div class="strip mono"><span>C006 · covers_and_brand</span><span>Freelance</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <div class="cover cover--1"><svg viewBox="0 0 100 100"><g fill="none" stroke="#15120F" stroke-width="4"><circle cx="50" cy="56" r="40"/><circle cx="50" cy="56" r="26"/></g><circle cx="50" cy="56" r="11" fill="#15120F"/></svg></div>
+          <div class="cover cover--2"><svg viewBox="0 0 100 100"><path d="M0 100 L100 0 V100Z" fill="#0F7A73"/><path d="M0 100 L100 0" stroke="#15120F" stroke-width="4"/><rect x="12" y="12" width="26" height="26" fill="#EE3A24" stroke="#15120F" stroke-width="4"/></svg></div>
+          <div class="cover cover--3"><svg viewBox="0 0 100 100"><g stroke="#15120F" stroke-width="5"><path d="M-5 22H105M-5 40H105M-5 58H105M-5 76H105"/></g><circle cx="66" cy="50" r="22" fill="#FFFDF4" stroke="#15120F" stroke-width="4"/></svg></div>
+        </div>
+        <div class="clip__body">
+          <h3>Spotify covers</h3>
+          <p>Freelance: cover art, brand visuals and marketing materials, concept to final file.</p>
+        </div>
+      </article>
+
+      <article class="clip clip--northline">
+        <div class="strip mono"><span>C007 · northline_records</span><span>Remote</span></div>
+        <div class="clip__art" aria-hidden="true">
+          <div class="wire"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="flow mono"><b>UX/UI prototype</b><i></i><b>AI research</b><i></i><b>Social automation</b></div>
+        </div>
+        <div class="clip__body">
+          <h3>Northline Records</h3>
+          <p>Executive assistant to the Innovation Leader: UX/UI prototypes, AI research and automating the social routine.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="exp wrap" id="experience" data-seq="Experience">
+    <div class="exp__head">
+      <div>
+        <p class="mono">Sequence 02 / five tracks</p>
+        <h2 class="h2">The sequence.</h2>
+      </div>
+      <p class="tag mono">Résumé order. Clip lengths mean nothing.</p>
+    </div>
+
+    <ol class="tracks">
+      <li class="track">
+        <div class="track__head"><strong>V5</strong><span aria-hidden="true"><i class="on">M</i><i>S</i></span></div>
+        <div class="track__lane">
+          <article class="seg" style="--c:var(--mango)">
+            <div class="seg__top mono"><span>Northbeam Media Group (NMG LLC)</span><span>Remote · <b class="now">Current</b></span></div>
+            <div class="seg__main">
+              <h3>Social Media Manager &amp; Content Creator</h3>
+              <ul>
+                <li>Plans and runs social campaigns aimed at engagement and brand visibility.</li>
+                <li>Creates, edits and manages the video and graphic content across platforms.</li>
+                <li>Uses AI tools to speed up production and tune what performs.</li>
+                <li>Works with a U.S.-based team over Zoom.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </li>
+      <li class="track">
+        <div class="track__head"><strong>V4</strong><span aria-hidden="true"><i>M</i><i>S</i></span></div>
+        <div class="track__lane">
+          <article class="seg" style="--w:74%; --x:9%">
+            <div class="seg__top mono"><span>Kite Studio</span><span>Porto</span></div>
+            <div class="seg__main">
+              <h3>Video Editor &amp; Social Media Manager</h3>
+              <ul>
+                <li>Edited videos and ran the social accounts for Halde Lager, Abbey Nine Beer and Volt Drink.</li>
+                <li>Built on-brand content and marketing strategies for product lines that have nothing in common.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </li>
+      <li class="track">
+        <div class="track__head"><strong>V3</strong><span aria-hidden="true"><i>M</i><i class="on">S</i></span></div>
+        <div class="track__lane">
+          <article class="seg" style="--w:58%; --x:30%; --c:var(--teal); --fg:var(--paper)">
+            <div class="seg__top mono"><span>Rushcut</span><span>Porto</span></div>
+            <div class="seg__main">
+              <h3>Video Production Assistant &amp; Editor</h3>
+              <ul>
+                <li>Worked the full production cycle, from filming to post.</li>
+                <li>Music videos and promo content.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </li>
+      <li class="track">
+        <div class="track__head"><strong>V2</strong><span aria-hidden="true"><i>M</i><i>S</i></span></div>
+        <div class="track__lane">
+          <article class="seg" style="--w:66%; --x:3%">
+            <div class="seg__top mono"><span>Freelance</span><span>Various clients</span></div>
+            <div class="seg__main">
+              <h3>Content Creator &amp; Brand Manager</h3>
+              <ul>
+                <li>End-to-end content, from the concept to the final production.</li>
+                <li>Spotify covers, brand visuals and marketing materials.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </li>
+      <li class="track">
+        <div class="track__head"><strong>V1</strong><span aria-hidden="true"><i class="on">M</i><i>S</i></span></div>
+        <div class="track__lane">
+          <article class="seg" style="--w:80%; --x:18%; --c:var(--rec)">
+            <div class="seg__top mono"><span>Northline Records</span><span>Remote</span></div>
+            <div class="seg__main">
+              <h3>Executive Assistant to Innovation Leader <span style="white-space:nowrap">(UX/UI &amp; AI Research)</span></h3>
+              <ul>
+                <li>UX/UI prototypes.</li>
+                <li>AI research.</li>
+                <li>Social media automation.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ KIT ============ -->
+  <section class="kit wrap" id="kit" data-seq="Kit">
+    <p class="mono">Panel 03 / what’s switched on</p>
+    <h2 class="h2">Effects &amp; <span style="white-space:nowrap">plug-ins.</span></h2>
+    <div class="kit__grid">
+      <ul class="fx box" aria-label="Skills">
+        <li><span class="mono">FX 01</span><span class="fx__name">Social media strategy &amp; management</span><i class="sw" aria-hidden="true"></i></li>
+        <li><span class="mono">FX 02</span><span class="fx__name">Video editing &amp; animation</span><i class="sw" aria-hidden="true"></i></li>
+        <li><span class="mono">FX 03</span><span class="fx__name">AI specialist</span><i class="sw" aria-hidden="true"></i></li>
+        <li><span class="mono">FX 04</span><span class="fx__name">UX/UI design</span><i class="sw" aria-hidden="true"></i></li>
+        <li><span class="mono">FX 05</span><span class="fx__name">Creative problem solving</span><i class="sw" aria-hidden="true"></i></li>
+        <li><span class="mono">FX 06</span><span class="fx__name">Trend awareness</span><i class="sw" aria-hidden="true"></i></li>
+      </ul>
+      <div class="plug">
+        <h3 class="mono">Installed / 11 tools</h3>
+        <ul>
+          <li class="big">Adobe Creative Suite</li>
+          <li class="l">CapCut</li>
+          <li class="k">ChatGPT</li>
+          <li class="big t">Runway</li>
+          <li>Gemini</li>
+          <li class="r rr">Firefly</li>
+          <li class="g">Notion</li>
+          <li class="big">Canva</li>
+          <li class="k l">OpusAI</li>
+          <li>JarveePro</li>
+          <li class="g rr">Fanzella</li>
+        </ul>
+        <p>No skill bars. Nobody is “87% good” at CapCut. Everything on the left is simply on.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDITS ============ -->
+  <section class="credits wrap" id="credits" data-seq="Credits">
+    <p class="mono">Reel 04</p>
+    <h2 class="h2">Credits</h2>
+
+    <h3 class="mono">Schooled at</h3>
+    <dl class="roll">
+      <div><dt class="mono">Currently enrolled</dt><dd>Lakeshore Institute of Design</dd></div>
+      <div><dt class="mono">Portugal</dt><dd>International School of Porto</dd></div>
+      <div><dt class="mono">New York</dt><dd>Riverside High School</dd></div>
+    </dl>
+
+    <h3 class="mono">Certified by</h3>
+    <dl class="roll">
+      <div><dt class="mono">Digital Skills Lab · 2024</dt><dd>AI Expert Certification</dd></div>
+      <div><dt class="mono">Socialworks Academy · 2021</dt><dd>Social Media Manager Certification</dd></div>
+      <div><dt class="mono">Pixel Guild · 2018</dt><dd>Graphic Designer Certification</dd></div>
+    </dl>
+
+    <p class="credits__extra">Shot on location: lived and worked in the U.S. for <b>a year</b>, and has collaborated remotely with international teams since.</p>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact wrap" id="contact" data-seq="Contact">
+    <div class="contact__grid">
+      <div>
+        <p class="mono">Final frame</p>
+        <h2 class="h2">Cut to:<br>your <em>inbox.</em></h2>
+        <p class="contact__lead">Got accounts that need running, footage that needs cutting, or a content routine that should mostly run itself? Write to me.</p>
+        <div class="fuse">
+          <a class="fuse__addr" href="mailto:hello@example.com">hello@example.com</a>
+          <button class="fuse__btn" type="button" data-copy="hello@example.com">Copy address</button>
+        </div>
+      </div>
+      <div class="export box">
+        <div class="strip mono"><span>Export settings</span><span>1 of 1</span></div>
+        <dl>
+          <div><dt class="mono">To</dt><dd>hello@example.com</dd></div>
+          <div><dt class="mono">From</dt><dd>Porto, Portugal</dd></div>
+          <div><dt class="mono">Works with</dt><dd>U.S. and international teams, remotely</dd></div>
+          <div><dt class="mono">Preset</dt><dd>Social media, content, video editing, AI-assisted production</dd></div>
+        </dl>
+        <div class="export__go"><a class="btn" href="mailto:hello@example.com">Export to email →</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>Alex Vale</span>
+  <span>Porto, Portugal · end of sequence</span>
+  <a href="#top">Rewind ↑</a>
+</footer>
+
+<script>
+(function () {
+  var tc = document.getElementById('tc'), head = document.getElementById('head'), now = document.getElementById('now');
+  var secs = [].slice.call(document.querySelectorAll('[data-seq]'));
+  var FPS = 25; /* 1px scrolled = 1 frame */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var y = Math.max(0, Math.round(window.scrollY));
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var f = y % FPS, s = Math.floor(y / FPS);
+    tc.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ':' + pad(f);
+    head.style.left = (max > 0 ? Math.min(1, y / max) * 100 : 0) + '%';
+    var name = secs[0].dataset.seq;
+    secs.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.4) name = el.dataset.seq; });
+    now.textContent = name;
+  }
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; tick(); });
+  }, { passive: true });
+  window.addEventListener('resize', tick);
+  tick();
+
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var label = b.textContent, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { done('Copied'); }, function () { done('Select it'); });
+      else done('Select it');
+    });
+  });
+})();
+</script>
+</body>
+</html>

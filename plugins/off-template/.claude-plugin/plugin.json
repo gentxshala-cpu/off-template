@@ -1,0 +1,21 @@
+{
+  "name": "off-template",
+  "version": "1.0.0",
+  "description": "Design skills that give Claude mood boards instead of templates. Wildcard does websites (8 styles plus a launch checklist), Contact Sheet does photo-based posts, ads and posters (10 styles).",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "web-design",
+    "frontend",
+    "social-media",
+    "anti-ai-slop",
+    "moodboard",
+    "skills"
+  ],
+  "author": {
+    "name": "gentxshala-cpu",
+    "url": "https://github.com/gentxshala-cpu"
+  },
+  "homepage": "https://github.com/gentxshala-cpu/off-template",
+  "repository": "https://github.com/gentxshala-cpu/off-template"
+}

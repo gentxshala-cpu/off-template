@@ -1,0 +1,311 @@
+{
+  "schema": "portable-skill/1",
+  "name": "wildcard",
+  "version": "1.0.0",
+  "description": "Use for ANY website, landing page, portfolio, shop or HTML page build or restyle, even when no style is named, so the result looks human-designed and not AI-generic. Especially when the user names a visual style (neo-brutalism, glassmorphism, swiss, minimal, editorial, magazine, y2k, retro, bento, apple-style, organic, handmade, maximalist, collage) or asks for \"a different style\", \"something unique\" or \"surprise me\". Also use it to make a site secure and client-ready for launch (security headers, CSP, SEO and share tags, 404, privacy, e-commerce or checkout safety, handover).",
+  "entry": "SKILL.md",
+  "previews": [
+    "preview.jpg"
+  ],
+  "gallery": "gallery.html",
+  "styles": [
+    {
+      "name": "Neo-brutalism",
+      "slug": "neo-brutalism",
+      "feel": "loud, raw, hard shadows, thick borders",
+      "good_for": "apps, events, shops, creatives with a blunt voice",
+      "needs": "type + simple drawn objects only",
+      "guide": "styles/neo-brutalism/style.md",
+      "cover": "styles/neo-brutalism/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/neo-brutalism/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/neo-brutalism/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/neo-brutalism/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Glassmorphism",
+      "slug": "glassmorphism",
+      "feel": "frosted panes over bold, textured backdrops",
+      "good_for": "hospitality, products, data-light showcases",
+      "needs": "a strong backdrop (colour fields, big type, illustration)",
+      "guide": "styles/glassmorphism/style.md",
+      "cover": "styles/glassmorphism/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/glassmorphism/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/glassmorphism/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/glassmorphism/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Swiss minimal",
+      "slug": "swiss-minimal",
+      "feel": "strict grid, type-driven, precise",
+      "good_for": "architects, museums, studios, festivals, CVs",
+      "needs": "type only; little copy per screen",
+      "guide": "styles/swiss-minimal/style.md",
+      "cover": "styles/swiss-minimal/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/swiss-minimal/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/swiss-minimal/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/swiss-minimal/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Editorial magazine",
+      "slug": "editorial-magazine",
+      "feel": "print spread, serif drama, columns",
+      "good_for": "writers, journals, food, fashion, long reads",
+      "needs": "lots of real copy; works best with imagery",
+      "guide": "styles/editorial-magazine/style.md",
+      "cover": "styles/editorial-magazine/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/editorial-magazine/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/editorial-magazine/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/editorial-magazine/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Y2K retro-futurism",
+      "slug": "y2k-retrofuturism",
+      "feel": "chrome, gel, pixels, early-2000s web",
+      "good_for": "music, fashion drops, nightlife, fun personal sites",
+      "needs": "illustration/CSS objects; a playful voice",
+      "guide": "styles/y2k-retrofuturism/style.md",
+      "cover": "styles/y2k-retrofuturism/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/y2k-retrofuturism/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/y2k-retrofuturism/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/y2k-retrofuturism/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Bento tech",
+      "slug": "bento-tech",
+      "feel": "irregular tiles, each a different kind",
+      "good_for": "products, APIs, hardware, tools",
+      "needs": "real numbers, specs, diagrams",
+      "guide": "styles/bento-tech/style.md",
+      "cover": "styles/bento-tech/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/bento-tech/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/bento-tech/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/bento-tech/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Organic handmade",
+      "slug": "organic-handmade",
+      "feel": "earthy, wobbly, hand-drawn",
+      "good_for": "food, local shops, gardens, kids, craft",
+      "needs": "hand-drawn illustration (SVG)",
+      "guide": "styles/organic-handmade/style.md",
+      "cover": "styles/organic-handmade/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/organic-handmade/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/organic-handmade/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/organic-handmade/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    },
+    {
+      "name": "Maximalist collage",
+      "slug": "maximalist-collage",
+      "feel": "layered, clashing, stickers",
+      "good_for": "record shops, markets, restaurants, events",
+      "needs": "many small objects; a loud voice",
+      "guide": "styles/maximalist-collage/style.md",
+      "cover": "styles/maximalist-collage/cover.jpg",
+      "refs": [
+        {
+          "path": "styles/maximalist-collage/refs/ref-1.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/maximalist-collage/refs/ref-2.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        },
+        {
+          "path": "styles/maximalist-collage/refs/ref-3.jpg",
+          "width": 1440,
+          "height": 900,
+          "role": "mood board: take principles, never layout, copy, palette or fonts"
+        }
+      ]
+    }
+  ],
+  "load_order": [
+    "SKILL.md",
+    "styles/<chosen>/style.md",
+    "styles/<chosen>/refs/* (as images)"
+  ],
+  "files": [
+    "SKILL.md",
+    "gallery.html",
+    "manifest.json",
+    "preview.jpg",
+    "release/ECOMMERCE.md",
+    "release/RELEASE.md",
+    "release/check-release.mjs",
+    "release/headers/.htaccess",
+    "release/headers/_headers",
+    "release/headers/github-pages.md",
+    "release/headers/nginx.conf",
+    "release/headers/vercel.json",
+    "release/templates/.well-known/security.txt",
+    "release/templates/404.html",
+    "release/templates/HANDOVER.md",
+    "release/templates/privacy-outline.md",
+    "release/templates/robots.txt",
+    "release/templates/site.webmanifest",
+    "release/templates/sitemap.xml",
+    "styles/bento-tech/cover.jpg",
+    "styles/bento-tech/refs/ref-1.jpg",
+    "styles/bento-tech/refs/ref-2.jpg",
+    "styles/bento-tech/refs/ref-3.jpg",
+    "styles/bento-tech/style.md",
+    "styles/editorial-magazine/cover.jpg",
+    "styles/editorial-magazine/refs/ref-1.jpg",
+    "styles/editorial-magazine/refs/ref-2.jpg",
+    "styles/editorial-magazine/refs/ref-3.jpg",
+    "styles/editorial-magazine/style.md",
+    "styles/glassmorphism/cover.jpg",
+    "styles/glassmorphism/refs/ref-1.jpg",
+    "styles/glassmorphism/refs/ref-2.jpg",
+    "styles/glassmorphism/refs/ref-3.jpg",
+    "styles/glassmorphism/style.md",
+    "styles/maximalist-collage/cover.jpg",
+    "styles/maximalist-collage/refs/ref-1.jpg",
+    "styles/maximalist-collage/refs/ref-2.jpg",
+    "styles/maximalist-collage/refs/ref-3.jpg",
+    "styles/maximalist-collage/style.md",
+    "styles/neo-brutalism/cover.jpg",
+    "styles/neo-brutalism/refs/ref-1.jpg",
+    "styles/neo-brutalism/refs/ref-2.jpg",
+    "styles/neo-brutalism/refs/ref-3.jpg",
+    "styles/neo-brutalism/style.md",
+    "styles/organic-handmade/cover.jpg",
+    "styles/organic-handmade/refs/ref-1.jpg",
+    "styles/organic-handmade/refs/ref-2.jpg",
+    "styles/organic-handmade/refs/ref-3.jpg",
+    "styles/organic-handmade/style.md",
+    "styles/swiss-minimal/cover.jpg",
+    "styles/swiss-minimal/refs/ref-1.jpg",
+    "styles/swiss-minimal/refs/ref-2.jpg",
+    "styles/swiss-minimal/refs/ref-3.jpg",
+    "styles/swiss-minimal/style.md",
+    "styles/y2k-retrofuturism/cover.jpg",
+    "styles/y2k-retrofuturism/refs/ref-1.jpg",
+    "styles/y2k-retrofuturism/refs/ref-2.jpg",
+    "styles/y2k-retrofuturism/refs/ref-3.jpg",
+    "styles/y2k-retrofuturism/style.md"
+  ]
+}

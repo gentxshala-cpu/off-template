@@ -1,0 +1,7 @@
+# RFC 9116. Serve at https://<domain>/.well-known/security.txt
+# Contact and Expires are required. Expires must be less than a year ahead;
+# renew it (put the date in the client's calendar / HANDOVER.md).
+Contact: mailto:security@example.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://example.com/.well-known/security.txt
