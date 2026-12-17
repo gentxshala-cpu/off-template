@@ -11,11 +11,9 @@ Every style comes with reference images. Claude looks at them the way a designer
 
 ![Wildcard styles](docs/images/wildcard-styles.jpg)
 
+Wildcard also comes with a launch checklist for client sites: security headers, SEO and share tags, a 404 page, a privacy outline, checkout safety for online stores and a handover note.
+
 ## How it keeps things from looking AI-made
-
-Wildcard also has a launch checklist for client sites: security headers, SEO and share tags, a 404 page, a privacy outline, checkout safety for online stores and a handover note.
-
-The main rules, in both skills:
 
 - Every style lists what has to stay (Fixed), what Claude should change every time (Free), and the few handmade touches it may add.
 - The fonts and palettes used in the references are off limits, so Claude has to pick its own.
@@ -36,7 +34,7 @@ Each skill folder also has a `gallery.html` you can open in a browser to see eve
 
 ## What it made in testing
 
-Claude built the same portfolio three times with Wildcard, one style per run: neo-brutalism, editorial and Swiss.
+Claude built the same portfolio three times with Wildcard, one style per run: neo-brutalism, editorial and Swiss. The person in it, Alex Vale, is made up.
 
 | Neo-brutalism | Editorial | Swiss |
 |---|---|---|
